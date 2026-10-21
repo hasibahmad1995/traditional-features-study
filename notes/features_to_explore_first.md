@@ -1,6 +1,6 @@
 # Hand-crafted features to explore first
 
-Written 2026-10-22. Starting list, not the final set. 30 candidates.
+Written 2026-10-22. Starting list, not the final set. 30 candidates, 29 after dropping feature 11.
 
 ## How to read this
 * "Source" gives the paper where the feature (or its idea) appears. "Adapted" means the paper has the idea but I changed the
@@ -34,7 +34,7 @@ Written 2026-10-22. Starting list, not the final set. 30 candidates.
 | 8 | common_words | number of distinct words in both: \|W1 ∩ W2\| | [1], [2] |
 | 9 | common_share | feature 8 divided by the word count of the longer question, max(len(T1), len(T2)) | [1] |
 | 10 | jaccard | \|W1 ∩ W2\| / \|W1 ∪ W2\| | [4], [5] (word n-gram Jaccard with n = 1) |
-| 11 | overlap_harmonic | 2·\|W1 ∩ W2\| / (\|W1\| + \|W2\|): the harmonic mean of "share of q1 found in q2" and "share of q2 found in q1". This is the Dice coefficient. | [3] (n-gram overlap formula, n = 1) |
+| 11 | ~~overlap_harmonic~~ DROPPED | 2·\|W1 ∩ W2\| / (\|W1\| + \|W2\|): the harmonic mean of "share of q1 found in q2" and "share of q2 found in q1". This is the Dice coefficient. Dropped before any data: Dice = 2J / (1 + J) where J is the Jaccard (feature 10), so it is the same ranking and tree models cannot use it differently. | [3] (n-gram overlap formula, n = 1) |
 | 12 | common_words_nostop | feature 8 on stopword-free sets | [1] |
 | 13 | common_share_nostop | feature 9 on stopword-free lists | [1] |
 | 14 | jaccard_nostop | feature 10 on stopword-free sets | [4] (adapted: they use Jaccard on 2- and 4-grams without stopwords) |
