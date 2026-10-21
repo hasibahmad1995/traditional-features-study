@@ -60,3 +60,26 @@ for everything. "Checked" means I opened the page; "snippet" means I only saw a 
 
 Open checks to run ourselves: (1) SBERT on raw vs thesis-cleaned text; (2) overlap features with vs without stopwords;
 (3) does a negation/number feature add anything beyond SBERT.
+
+## Decisions after looking at the tuning pairs (2026-10-22, notebook `preprocessing_check`)
+
+What the data showed: text is clean (98.7% end with "?", 1% non-ASCII, mostly curly quotes); stopword list covers 49% of
+tokens and includes "not", "no" and all question words; 7.3% of questions have a negation word but only 2.3% the word "not";
+removing stopwords makes 289 extra pairs identical, 28% of them non-duplicates.
+
+Shared first step for everything: `strip()` whitespace. Nothing else is applied to the raw text itself.
+
+| Consumer | What is done to the text | Reason |
+|---|---|---|
+| SBERT, raw MiniLM | nothing beyond strip: case, punctuation, stopwords, curly quotes stay | They read the whole sentence; the model card gives no cleaning; stopword removal would delete negations and question words. Whether raw beats cleaned is still an open check (done in the encoder notebook). |
+| GloVe | curly quotes to straight, lowercase, our word splitter; no stopword removal | Vectors are uncased and looked up word by word. Stopwords kept because of the negation finding; a with/without check comes later. How well our tokens match the GloVe vocabulary is not checked yet. |
+| Word-overlap features (common words, Jaccard, n-grams, weighted overlap, TF-IDF cosine) | curly quotes to straight, lowercase, our word splitter; the "no stopword" variants remove the NLTK list | Words are the unit these features count. Both variants are kept because the question is open. |
+| Fuzzy, edit and substring features | curly quotes to straight, lowercase, otherwise the raw characters | They work on character strings, so no tokenising and no stopword removal. |
+| Length features | characters from the stripped raw text; words from our splitter | |
+| Cue features | negation and digits from our word lists before any stopword removal; capitalised words from the raw text, skipping each question's first word | The stopword list contains "not". Capitals are mostly sentence starts. |
+
+Our word splitter: normalise curly quotes, lowercase, then `\d+(?:[.,]\d+)*|[a-z]+(?:'[a-z]+)?`
+(numbers kept whole, contractions kept whole, everything else is a separator).
+
+Negation words used for the cue: not, no, never, nor, cannot, without, and any word ending in n't. This is wider than the
+paper's plain "not" (Sharma et al.), because plain "not" is only a third of the cases.

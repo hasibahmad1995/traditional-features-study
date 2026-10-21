@@ -74,8 +74,8 @@ Note: [2] used the fuzzywuzzy package. rapidfuzz is faster and gives slightly di
 ### Cues
 | # | Feature | How to compute | Source |
 |---|---|---|---|
-| 25 | not_in_one | 1 if "not" is in exactly one question | [1] (adapted: they use "q1 contains not", "q2 contains not", "both"; I make one-only explicit) |
-| 26 | not_in_both | 1 if "not" is in both | [1] |
+| 25 | negation_in_one | 1 if a negation word (not, no, never, nor, cannot, without, or a word ending in n't) is in exactly one question | [1] (adapted: they use "q1 contains not", "q2 contains not", "both"; I make one-only explicit and widen "not" to the word set above, because plain "not" is only 2.3% of questions against 7.3% for the set, see `preprocessing_check`) |
+| 26 | negation_in_both | 1 if such a word is in both | [1] (adapted, same widening) |
 | 27 | same_digit | 1 if both questions contain the same digit | [1] |
 | 28 | numbers_differ | 1 if both contain numbers and the sets of numbers are not identical | [3] (adapted from their number-overlap features, which go back to Socher et al. 2011, not read) |
 | 29 | same_last_word | 1 if the last word is the same | [1] |
