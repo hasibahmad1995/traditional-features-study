@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: tfstudy
+Version: 0.1.0
+Summary: Do hand-crafted features add anything on top of a sentence encoder? (duplicate question detection)
+Requires-Python: >=3.12

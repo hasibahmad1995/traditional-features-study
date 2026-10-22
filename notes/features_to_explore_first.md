@@ -50,7 +50,7 @@ Written 2026-10-22. Starting list, not the final set. 30 candidates, 28 after dr
 |---|---|---|---|
 | 17 | weighted_overlap | give each word the weight ic(w) = ln((total word count + 1) / (count of w + 1)), so rare words weigh more (the +1 keeps words never seen in training defined). Coverage of q2 by q1 = sum of ic over the shared words / sum of ic over the words of q2; same the other way; the feature is their harmonic mean. | [3] (adapted: they take word counts from Google Books n-grams, I take them from the training questions; the exact coverage formula was cut off in my text extract, so this is the standard form). The Kaggle top-12 write-up also reports inverse-frequency weighted word share as an important feature (summary only). |
 
-### Fuzzy string scores (rapidfuzz, 0 to 100, on the "joined" string, see `preprocessing_per_feature.md`)
+### Fuzzy string scores (rapidfuzz, 0 to 100, on the "joined" string, see `preprocessing.md`)
 | # | Feature | How to compute | Source |
 |---|---|---|---|
 | 18 | fuzzy_qratio | quick ratio: similarity of the two whole strings | [2] |
