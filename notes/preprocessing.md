@@ -32,6 +32,10 @@ n't becomes "not" (won't and can't become "will not" and "can not"), 'm 're 've 
 what, who, it, that, there, he, she, here becomes "is", after any other word it is dropped (india's becomes india).
 'd stays as it is: it can be would, had or did and nothing short of a parser tells which. It occurs 3 times in 12,000 questions.
 
+MRPC and PAWS write the pieces with a space ("John 's car", "do n't"). Before the rules above, the space before 's 'm 're 've 'll 'd
+and n't is removed, so "John 's" is treated like "John's". A quoted letter like 's' is left alone. Quora's tokens are the same
+before and after (checked on all 8,545 and 42,766 different questions).
+
 ## Which feature reads which form
 Feature numbers are from `features_to_explore_first.md`.
 * raw: 1-3, 7

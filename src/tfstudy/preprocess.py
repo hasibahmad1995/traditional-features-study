@@ -13,6 +13,12 @@ def quotes(text):
                 .replace("“", '"').replace("”", '"'))
 
 
+def join_pieces(text):
+    """John 's -> John's, does n't -> doesn't, wouldn 't -> wouldn't, I 'm -> I'm: remove the space before a split-off contraction piece.
+    Only 's 'm 're 've 'll 'd, n't and 't after an n are touched, so a space before an opening quote stays, and so does a quoted letter like 's'."""
+    return re.sub(r"(?<=n)\s+(?='t\b(?!'))|\s+(?=(?:'(?:s|m|re|ve|ll|d)|n't)\b(?!'))", "", text)
+
+
 def expand(text):
     """don't -> do not, I'm -> I am, what's -> what is, india's -> india. 'd is left alone."""
     def cap(m, new):
@@ -30,7 +36,7 @@ def expand(text):
 
 def cased_tokens(question):
     """Words of the question with the original capitals (the lemmatiser needs them)."""
-    return TOKEN.findall(expand(quotes(question.strip())))
+    return TOKEN.findall(expand(join_pieces(quotes(question.strip()))))
 
 
 def tokens(question):
