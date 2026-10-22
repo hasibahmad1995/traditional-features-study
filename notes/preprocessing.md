@@ -11,8 +11,9 @@ Stopword removal would delete "not" and the question words. Raw MiniLM has no po
 vectors (mean pooling), which is what SBERT does and what the SBERT paper found best (STS benchmark: mean 87.4, first token
 86.6, max 69.9).
 
-GloVe gets the tokens below (lowercase, contractions expanded), with stopwords kept and no lemmas, because the vectors have
-their own entries for "learning" and "books". Words GloVe does not know are skipped, and a question with no known word would
+GloVe gets the tokens below without the stopwords (lowercase, contractions expanded) and no lemmas, because the vectors have
+their own entries for "learning" and "books". Stopwords are taken out because the cosine of the averaged vectors separates
+duplicates much better without them (see below). Words GloVe does not know are skipped, and a question with no known word would
 get a zero vector. After averaging, the vector is rescaled to length 1. Same for the other encoders before the pair vector
 is built.
 
@@ -65,8 +66,10 @@ count so a word never seen in training still works.
 * spaCy turns best into good and better into well, so those match.
 * Numbers written as words ("two") are not numbers for the number features.
 
-## Not checked yet (needs the encoders)
-How many questions SBERT cuts at 256 word pieces. GloVe with and without stopwords.
+## Checked with the encoders (tuning pairs, notebook `encoders`)
+SBERT cuts no question (longest 86 word pieces, limit 256). For GloVe, taking the stopwords out raises the score of the
+cosine alone (0.5 = coin flip, 1 = perfect) from 0.635 to 0.694 for GloVe-100 and from 0.649 to 0.724 for GloVe-300. Two
+questions then have no known word and get a zero vector. The hand-crafted features and SBERT are not affected.
 
 ## Sources
 * SBERT model card, https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 (read)
