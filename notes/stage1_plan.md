@@ -42,3 +42,23 @@ improve a tree model? Same setting as the thesis, run with proper splits and sta
 3. The real run on the 30,000 pairs, 4 splits at a time on the CPU, laptop plugged in and kept awake.
 4. Analysis notebook `stage1_results`.
 5. Then MRPC and a PAWS sample through the same code.
+
+## Rules for the analysis
+Written before any test score was opened. They are not changed after seeing the scores.
+
+* Main measure: F1 at threshold 0.5, the one Optuna used. AUC and log loss are shown as a check, because they do not depend on
+  the threshold. Accuracy, precision and recall are shown but not tested.
+* First set of comparisons: cosine + 28 hand-crafted features minus cosine alone, for 4 encoders x 4 models = 16 comparisons.
+  Second set: the 28 hand-crafted features alone minus cosine alone, also 16. Each set is its own family.
+* For each comparison: the 10 differences (one per split), their mean, the corrected resampled t-test (variance times
+  1/10 + n_test / n_train, 9 degrees of freedom), the 95% interval, and how many of the 10 splits are positive.
+* Many tests are made, so p-values are also given after the Holm correction within each family. A result counts as clear only
+  if it holds after Holm. Interval and size in F1 points are given next to every p-value.
+* No pooling over models or encoders. No test of whether one model is better than another (not asked in Stage 1).
+* Checks before reading any result: 360 rows, no missing values, same n_train and n_test per split, no run with F1 of 0.
+  A broken run is reported and fixed by re-running it with the same settings, never by dropping it.
+* Also reported: inner F1 against test F1 (to see if tuning over-fits), and how often a chosen setting sits at the edge of its
+  search range (to see if the range was too narrow). These are only looked at, nothing is re-tuned.
+* Nothing is added after the fact: no extra models, no dropped splits, no new thresholds.
+* Limits to state in the report: one sample of 30,000 pairs from one dataset; the 10 splits overlap, so the corrected test is an
+  approximation; SBERT may have seen Quora pairs in training; the threshold is fixed at 0.5; 20 Optuna tries per run.
