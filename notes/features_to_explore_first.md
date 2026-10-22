@@ -48,9 +48,9 @@ Written 2026-10-22. Starting list, not the final set. 30 candidates, 29 after dr
 ### Weighted overlap
 | # | Feature | How to compute | Source |
 |---|---|---|---|
-| 17 | weighted_overlap | give each word the weight ic(w) = ln(total word count / count of w), so rare words weigh more. Coverage of q2 by q1 = sum of ic over the shared words / sum of ic over the words of q2; same the other way; the feature is their harmonic mean. | [3] (adapted: they take word counts from Google Books n-grams, I take them from the training questions; the exact coverage formula was cut off in my text extract, so this is the standard form). The Kaggle top-12 write-up also reports inverse-frequency weighted word share as an important feature (summary only). |
+| 17 | weighted_overlap | give each word the weight ic(w) = ln((total word count + 1) / (count of w + 1)), so rare words weigh more (the +1 keeps words never seen in training defined). Coverage of q2 by q1 = sum of ic over the shared words / sum of ic over the words of q2; same the other way; the feature is their harmonic mean. | [3] (adapted: they take word counts from Google Books n-grams, I take them from the training questions; the exact coverage formula was cut off in my text extract, so this is the standard form). The Kaggle top-12 write-up also reports inverse-frequency weighted word share as an important feature (summary only). |
 
-### Fuzzy string scores (rapidfuzz, 0 to 100, on lowercased text)
+### Fuzzy string scores (rapidfuzz, 0 to 100, on the "joined" string, see `preprocessing_per_feature.md`)
 | # | Feature | How to compute | Source |
 |---|---|---|---|
 | 18 | fuzzy_qratio | quick ratio: similarity of the two whole strings | [2] |
@@ -76,10 +76,10 @@ Note: [2] used the fuzzywuzzy package. rapidfuzz is faster and gives slightly di
 |---|---|---|---|
 | 25 | negation_in_one | 1 if a negation word (not, no, never, nor, cannot, without, or a word ending in n't) is in exactly one question | [1] (adapted: they use "q1 contains not", "q2 contains not", "both"; I make one-only explicit and widen "not" to the word set above, because plain "not" is only 2.3% of questions against 7.3% for the set, see `preprocessing_check`) |
 | 26 | negation_in_both | 1 if such a word is in both | [1] (adapted, same widening) |
-| 27 | same_digit | 1 if both questions contain the same digit | [1] |
+| 27 | same_number | 1 if the two questions share at least one number (numbers are read whole by our word splitter, so 1,00,000 or 3.5 is one number) | [1] (adapted: they check for a shared digit; whole numbers are more exact) |
 | 28 | numbers_differ | 1 if both contain numbers and the sets of numbers are not identical | [3] (adapted from their number-overlap features, which go back to Socher et al. 2011, not read) |
 | 29 | same_last_word | 1 if the last word is the same | [1] |
-| 30 | common_capitalised | number of capitalised words (not at the start) found in both | [1] (adapted: they count common capitalised words; I skip the first word of each question, which is always capitalised) |
+| 30 | common_capitalised | number of capitalised words (not at the start) found in both | [1] (adapted: they count common capitalised words; I skip the first word of each question, which is always capitalised, and I skip "I" and its contractions) |
 
 ## References
 1. Sharma, Graesser, Nangia, Evci (2019). Natural Language Understanding with the Quora Question Pairs Dataset. https://arxiv.org/abs/1907.01041
