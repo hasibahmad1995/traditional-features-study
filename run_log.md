@@ -9,3 +9,5 @@ One line per run: date, notebook, what was run, where the output is.
 2026-10-22 text_forms: built the text forms (tokens, lemmas, stopword-free versions, joined) for the 6,000 tuning pairs with spaCy en_core_web_trf on the GPU. Output: data/processed/qqp_tune_6k_text_forms.parquet, figures/text_forms_lemma_changes.png. Packages added: spacy 3.8.16, en_core_web_trf 3.8.0, cupy-cuda12x 14.2.0 (+ctk). GloVe 6B downloaded to data/raw/glove/ (not committed).
 
 2026-10-22 preprocessing moved into src/tfstudy/preprocess.py with tests in tests/; text_forms notebook rebuilt on it and gives the same output as before; the three preprocessing notes merged into notes/preprocessing.md.
+
+2026-10-22 traditional_features: built the 28 features on the 6,000 tuning pairs, looked at them by label and their correlation. Figures: figures/features_by_label.png, figures/features_correlation.png.
