@@ -8,3 +8,4 @@ data/*
 *.npy
 *.npz
 *.egg-info/
+results/practice/

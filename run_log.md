@@ -25,3 +25,5 @@ One line per run: date, notebook, what was run, where the output is.
 2026-10-22 splits: 10 random grouped train/test splits of the 30,000 pairs (src/tfstudy/splits.py, tests/test_splits.py). A draw is kept only if the test part is about 6,000 pairs with the same duplicate share (within 0.5 points). Saved in data/processed/qqp_eval_30k_splits.npz. No model run, no scores looked at.
 
 2026-10-22 timing: one fit on about 24,000 training pairs takes 0.2 to 1.7 s; Stage 1 with Optuna estimated at about 3 hours for 10 splits. Only training rows of split 0 used, nothing scored.
+
+2026-10-22 stage 1 code written (src/tfstudy/models.py, experiment.py, scripts/run_stage1.py, tests/test_experiment.py) following notes/stage1_plan.md. Practice run on the 6,000 tuning pairs, 3 tries, 3 folds: all 36 runs of one split finished and were saved; scores not used.
