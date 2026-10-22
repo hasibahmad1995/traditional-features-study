@@ -15,3 +15,5 @@ One line per run: date, notebook, what was run, where the output is.
 2026-10-22 encoders: SBERT, raw MiniLM, GloVe-100 and GloVe-300 (GloVe on tokens without stopwords) vectors for the 8,545 tuning questions (GPU), cosine per pair. Figure: figures/encoders_cosine_by_label.png. Vectors saved in data/processed (not committed).
 
 2026-10-22 text_forms: same cleaning run on the 30,000 test pairs (42,766 different questions, none shared with the tuning set). Output: data/processed/qqp_eval_30k_text_forms.parquet. Only question text read, no labels.
+
+2026-10-22 features moved into src/tfstudy/features.py with tests in tests/test_features.py (including checks that the learned word counts come only from the questions given to WordStats and are not changed by test questions); traditional_features notebook rebuilt on it and gives the same numbers as before.
