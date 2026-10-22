@@ -7,7 +7,8 @@ numbers), `preprocessing_evidence.md` and `research_text_forms.md` (evidence). D
 **Approved:** the fixes for features 17, 18-21, 25-26 and 27; features 11 and 30 dropped; mean pooling for raw MiniLM;
 contractions are expanded (`'d` left alone); lemmas are used by whichever features compare word identity; vectors are
 L2-normalised before the pair features are built.
-**Not yet confirmed:** which lemmatiser (NLTK WordNet proposed); the text forms below as a set.
+Also approved: spaCy `en_core_web_trf` on the GPU as the lemmatiser.
+**Not yet confirmed:** the text forms below as a set (built as written in `text_forms.ipynb`).
 
 ## Text forms (made once per question, then reused)
 * **raw**: the question with surrounding whitespace stripped. Nothing else.
@@ -62,11 +63,14 @@ features read the surface text.
 * So the cleaning has to be done by us, the same for every score. The joined string is the same idea as fuzzywuzzy's cleaning,
   except that it keeps apostrophes inside words and numbers whole. Paper 2's `partial_ratio` ran on uncleaned text; ours runs on joined.
 
-### Lemmatiser (not yet confirmed)
-* Proposed: NLTK WordNet lemmatiser with tags from NLTK's tagger. On the 6,000 tuning pairs it changes the common word count in
-  31% of pairs (mean +0.33 words). Mistakes seen: as -> a, us -> u, its -> it, physics -> physic; in 159 pairs the match count
-  goes down because the same word is tagged differently in the two questions.
-* Alternative: spaCy's lemmatiser (not tried; installation on Python 3.14 unknown).
+### Lemmatiser (approved: spaCy)
+* spaCy 3.8.16 with `en_core_web_trf` 3.8.0 (transformer tagger), parser and entity recogniser switched off, on the GPU (needs
+  cupy-cuda12x with the CUDA headers; spaCy reports GPU = True). It is given our tokens as a ready-made document (original
+  case kept so the tagger sees "I" and names), and the lemmas are lowercased afterwards, so tokens and lemmas line up one to one.
+* Why not NLTK's WordNet lemmatiser: on the tuning pairs it made mistakes (as -> a, us -> u, its -> it, physics -> physic) and in
+  159 pairs the match count went down because the same word was tagged differently in the two questions. spaCy kept those words.
+* Things spaCy does that should be known: best -> good (611 tokens), better -> well (95), me -> i, them -> they, her -> she,
+  is/are/am/was -> be. So "best" and "good" now match as the same word.
 
 ## Encoders
 | Encoder | Reads | Notes |
@@ -80,8 +84,14 @@ features read the surface text.
 * No lemmas: GloVe has its own vectors for "learning" and "books"; lemmatising would discard what the vectors learned.
 * Stopwords kept for now (with vs without is checked later).
 * Words GloVe does not know are skipped; if none are left the vector is zero and the cosine is 0.
-* To check in the encoder notebook: how many of our tokens GloVe knows; hyphenated words (our splitter cuts "well-known" in two, the
-  Stanford tokenizer may keep it whole); numbers like 1,00,000.
+* Checked against the real vocabulary (glove.6B, 400,000 words, downloaded from the Stanford site):
+  * It has the split pieces n't, 's, 'm, 're, 've, 'll and the word "not", but not whole contractions: don't, what's, i'm, can't,
+    won't, isn't, india's are all missing. So the Stanford tokenizer splits them; expanding contractions is needed.
+  * Share of our tokens that GloVe knows (tuning set, 12,000 questions): 98.56% without expansion, 99.33% with our rules.
+  * Keeping hyphenated words whole gave 99.23%, slightly worse than splitting them (99.33%), so our splitter stays.
+  * "1,00,000", "3.5", "c++" and "u.s." are in the vocabulary.
+  * The remaining unknown tokens are rare names, brands and typos (cpec, selfie, skyrim, ...). They are skipped.
+  * No question has zero known words and none is empty, so the zero-vector fallback was not needed on the tuning set.
 
 ## L2 normalising (approved)
 Every question vector is rescaled to length 1 before |u-v|, u*v and the cosine are built. The cosine does not change; the other two
