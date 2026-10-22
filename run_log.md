@@ -27,3 +27,5 @@ One line per run: date, notebook, what was run, where the output is.
 2026-10-22 timing: one fit on about 24,000 training pairs takes 0.2 to 1.7 s; Stage 1 with Optuna estimated at about 3 hours for 10 splits. Only training rows of split 0 used, nothing scored.
 
 2026-10-22 stage 1 code written (src/tfstudy/models.py, experiment.py, scripts/run_stage1.py, tests/test_experiment.py) following notes/stage1_plan.md. Practice run on the 6,000 tuning pairs, 3 tries, 3 folds: all 36 runs of one split finished and were saved; scores not used.
+
+2026-10-22 stage 1 real run started 08:57 (4 splits at a time, 4 threads each, 20 tries, 5 folds). First runs: Random Forest on the 28-feature table took 800 to 1,200 s, XGBoost and LightGBM about 200 s. Estimated total 9 to 11 hours. Settings kept as in notes/stage1_plan.md.
