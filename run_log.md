@@ -11,3 +11,5 @@ One line per run: date, notebook, what was run, where the output is.
 2026-10-22 preprocessing moved into src/tfstudy/preprocess.py with tests in tests/; text_forms notebook rebuilt on it and gives the same output as before; the three preprocessing notes merged into notes/preprocessing.md.
 
 2026-10-22 traditional_features: built the 28 features on the 6,000 tuning pairs, looked at them by label and their correlation. Figures: figures/features_by_label.png, figures/features_correlation.png.
+
+2026-10-22 encoders: SBERT, raw MiniLM, GloVe-100 and GloVe-300 vectors for the 8,545 tuning questions (GPU), cosine per pair. Figure: figures/encoders_cosine_by_label.png. Vectors saved in data/processed (not committed).
