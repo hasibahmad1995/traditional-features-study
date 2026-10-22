@@ -17,3 +17,5 @@ One line per run: date, notebook, what was run, where the output is.
 2026-10-22 text_forms: same cleaning run on the 30,000 test pairs (42,766 different questions, none shared with the tuning set). Output: data/processed/qqp_eval_30k_text_forms.parquet. Only question text read, no labels.
 
 2026-10-22 features moved into src/tfstudy/features.py with tests in tests/test_features.py (including checks that the learned word counts come only from the questions given to WordStats and are not changed by test questions); traditional_features notebook rebuilt on it and gives the same numbers as before.
+
+2026-10-22 encoders moved into src/tfstudy/encoders.py with tests; vectors made for the 6,000 tuning pairs and the 30,000 test pairs (42,766 different questions, 0 cut by SBERT, 18 with no known GloVe word). Labels used on the tuning pairs only.
