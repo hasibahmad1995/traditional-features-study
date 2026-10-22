@@ -1,6 +1,6 @@
 # Hand-crafted features to explore first
 
-Written 2026-10-22. Starting list, not the final set. 30 candidates, 29 after dropping feature 11.
+Written 2026-10-22. Starting list, not the final set. 30 candidates, 28 after dropping features 11 and 30.
 
 ## How to read this
 * "Source" gives the paper where the feature (or its idea) appears. "Adapted" means the paper has the idea but I changed the
@@ -79,7 +79,7 @@ Note: [2] used the fuzzywuzzy package. rapidfuzz is faster and gives slightly di
 | 27 | same_number | 1 if the two questions share at least one number (numbers are read whole by our word splitter, so 1,00,000 or 3.5 is one number) | [1] (adapted: they check for a shared digit; whole numbers are more exact) |
 | 28 | numbers_differ | 1 if both contain numbers and the sets of numbers are not identical | [3] (adapted from their number-overlap features, which go back to Socher et al. 2011, not read) |
 | 29 | same_last_word | 1 if the last word is the same | [1] |
-| 30 | common_capitalised | number of capitalised words (not at the start) found in both | [1] (adapted: they count common capitalised words; I skip the first word of each question, which is always capitalised, and I skip "I" and its contractions) |
+| 30 | ~~common_capitalised~~ DROPPED | Dropped on your decision (2026-10-22). It counted capitalised words found in both questions; most capitals are sentence starts or "I". | [1] |
 
 ## References
 1. Sharma, Graesser, Nangia, Evci (2019). Natural Language Understanding with the Quora Question Pairs Dataset. https://arxiv.org/abs/1907.01041

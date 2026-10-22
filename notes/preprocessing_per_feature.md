@@ -1,6 +1,6 @@
 # Preprocessing for every feature and encoder
 
-Written 2026-10-22. Goes with `features_to_explore_first.md` (feature numbers) and `preprocessing_evidence.md` (evidence on
+Written 2026-10-22. Approved so far: the fixes for features 17, 18-21, 25-26 and 27; feature 30 dropped; mean pooling for raw MiniLM. Not yet approved: the four text forms, L2 normalising of the vectors. Goes with `features_to_explore_first.md` (feature numbers) and `preprocessing_evidence.md` (evidence on
 stopwords and encoders). Data facts come from the notebook `preprocessing_check` (6,000 tuning pairs).
 
 ## Text forms (made once per question, then reused)
@@ -32,7 +32,6 @@ stopwords and encoders). Data facts come from the notebook `preprocessing_check`
 | 25-26 | negation in one / both | tokens before stopword removal | The stopword list contains "not", "no", "nor". Negation words: not, no, never, nor, cannot, without, anything ending in n't. | data: 7.3% of questions have one, 2.3% have "not"; one-sided negation: duplicates 11.9% vs 36.4% |
 | 27-28 | same number, numbers differ | tokens (number tokens only) | The splitter keeps 1,00,000 and 3.5 whole. Numbers written as words ("two") are not handled. | reasoned; paper 3 treats numbers as a separate cue |
 | 29 | same last word | tokens (last one) | Skips the "?" that 98.7% of questions end with. | data |
-| 30 | shared capitalised words | raw | Case is needed, so tokens cannot be used. Skip each question's first word (sentence start), and skip "I" and its contractions: "i" occurs about 2,800 times in 12,000 questions. Punctuation stripped from each word first. | data: almost every question starts with a capital |
 
 ### Fuzzy (18-23): what I found
 * fuzzywuzzy, the package paper 2 used, cleans text by default for QRatio, WRatio, token sort and token set (all but ratio and
@@ -46,7 +45,7 @@ stopwords and encoders). Data facts come from the notebook `preprocessing_check`
 ## Encoders
 | Encoder | Reads | Notes |
 |---|---|---|
-| SBERT, raw MiniLM | raw | Models read the whole sentence; nothing is removed. SBERT cuts text at 256 word pieces; the longest tuning question has 73 words, I have not counted how many are cut. |
+| SBERT, raw MiniLM | raw | Mean pooling over the word pieces for both (approved). Models read the whole sentence; nothing is removed. SBERT cuts text at 256 word pieces; the longest tuning question has 73 words, I have not counted how many are cut. |
 | GloVe-100, GloVe-300 | tokens, stopwords kept | Vectors are lowercase, looked up word by word, averaged. Words missing from GloVe are skipped; if none are left the vector is zero and the cosine is 0. Skipping is the usual baseline but loses information (arXiv 2502.14620, 1808.03299, 2007.07318; summaries only). How many of our tokens GloVe knows is not checked; if contractions like "don't" turn out missing, I will split them for GloVe only. |
 
 ## Still open

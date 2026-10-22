@@ -76,7 +76,7 @@ Shared first step for everything: `strip()` whitespace. Nothing else is applied 
 | Word-overlap features (common words, Jaccard, n-grams, weighted overlap, TF-IDF cosine) | curly quotes to straight, lowercase, our word splitter; the "no stopword" variants remove the NLTK list | Words are the unit these features count. Both variants are kept because the question is open. |
 | Fuzzy, edit and substring features | curly quotes to straight, lowercase, otherwise the raw characters | They work on character strings, so no tokenising and no stopword removal. |
 | Length features | characters from the stripped raw text; words from our splitter | |
-| Cue features | negation and digits from our word lists before any stopword removal; capitalised words from the raw text, skipping each question's first word | The stopword list contains "not". Capitals are mostly sentence starts. |
+| Cue features | negation and numbers from our word lists before any stopword removal | The stopword list contains "not". |
 
 Our word splitter: normalise curly quotes, lowercase, then `\d+(?:[.,]\d+)*|[a-z]+(?:'[a-z]+)?`
 (numbers kept whole, contractions kept whole, everything else is a separator).
