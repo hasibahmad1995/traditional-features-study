@@ -29,3 +29,5 @@ One line per run: date, notebook, what was run, where the output is.
 2026-10-22 stage 1 code written (src/tfstudy/models.py, experiment.py, scripts/run_stage1.py, tests/test_experiment.py) following notes/stage1_plan.md. Practice run on the 6,000 tuning pairs, 3 tries, 3 folds: all 36 runs of one split finished and were saved; scores not used.
 
 2026-10-22 stage 1 real run started 08:57 (4 splits at a time, 4 threads each, 20 tries, 5 folds). First runs: Random Forest on the 28-feature table took 800 to 1,200 s, XGBoost and LightGBM about 200 s. Estimated total 9 to 11 hours. Settings kept as in notes/stage1_plan.md.
+
+2026-10-22 stage 1 real run finished 16:43 (466 min). 360 rows, 10 splits, no errors. Analysis in notebooks/stage1_results.ipynb, rules in notes/stage1_plan.md. Cosine + hand-crafted features beat cosine alone in all 16 encoder x model comparisons, in all 10 splits each (SBERT about +4.5 F1 points).
