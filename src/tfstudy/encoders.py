@@ -16,6 +16,7 @@ def unit(M):
 
 
 def load_sbert(device="cuda"):
+    """SBERT (all-MiniLM-L6-v2)."""
     from sentence_transformers import SentenceTransformer
     return SentenceTransformer(SBERT_NAME, device=device)
 
@@ -29,10 +30,12 @@ def load_raw_minilm(device="cuda"):
 
 
 def encode(model, questions, batch_size=256):
+    """One vector per question, rescaled to length 1."""
     return unit(model.encode(list(questions), batch_size=batch_size))
 
 
-def word_piece_counts(model, questions):
+def n_pieces(model, questions):
+    """Word pieces per question (SBERT cuts at 256)."""
     return np.array([len(x) for x in model.tokenizer(list(questions), add_special_tokens=True)["input_ids"]])
 
 

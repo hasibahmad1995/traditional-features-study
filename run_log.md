@@ -19,3 +19,5 @@ One line per run: date, notebook, what was run, where the output is.
 2026-10-22 features moved into src/tfstudy/features.py with tests in tests/test_features.py (including checks that the learned word counts come only from the questions given to WordStats and are not changed by test questions); traditional_features notebook rebuilt on it and gives the same numbers as before.
 
 2026-10-22 encoders moved into src/tfstudy/encoders.py with tests; vectors made for the 6,000 tuning pairs and the 30,000 test pairs (42,766 different questions, 0 cut by SBERT, 18 with no known GloVe word). Labels used on the tuning pairs only.
+
+2026-10-22 renamed the functions and tests to short names with docstrings (expand, quotes, load_spacy, make_forms, make_features, n_pieces); the three notebooks were rerun and give the same numbers; 20 tests pass.

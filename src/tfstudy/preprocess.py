@@ -7,12 +7,13 @@ import pandas as pd
 TOKEN = re.compile(r"\d+(?:[.,]\d+)*|[A-Za-z]+(?:'[A-Za-z]+)?")
 
 
-def straight_quotes(text):
+def quotes(text):
+    """Curly quotes to straight ones."""
     return (text.replace("’", "'").replace("‘", "'")
                 .replace("“", '"').replace("”", '"'))
 
 
-def expand_contractions(text):
+def expand(text):
     """don't -> do not, I'm -> I am, what's -> what is, india's -> india. 'd is left alone."""
     def cap(m, new):
         return new.capitalize() if m.group(0)[0].isupper() else new
@@ -29,14 +30,16 @@ def expand_contractions(text):
 
 def cased_tokens(question):
     """Words of the question with the original capitals (the lemmatiser needs them)."""
-    return TOKEN.findall(expand_contractions(straight_quotes(question.strip())))
+    return TOKEN.findall(expand(quotes(question.strip())))
 
 
 def tokens(question):
+    """Lowercase words of the question."""
     return [w.lower() for w in cased_tokens(question)]
 
 
 def load_stopwords():
+    """The 198 NLTK English stopwords."""
     import nltk
     from nltk.corpus import stopwords
     try:
@@ -46,7 +49,7 @@ def load_stopwords():
         return set(stopwords.words("english"))
 
 
-def load_lemmatiser(gpu=True):
+def load_spacy(gpu=True):
     """spaCy transformer model, tagger and lemmatiser only."""
     import spacy
     if gpu:
@@ -62,7 +65,7 @@ def lemmas(questions, nlp, batch_size=128):
     return {q: [t.lemma_.lower() for t in d] for q, d in zip(questions, nlp.pipe(docs, batch_size=batch_size))}
 
 
-def build_forms(questions, nlp, stop):
+def make_forms(questions, nlp, stop):
     """One row per different question: tokens, lemmas, their stopword-free versions, and the joined string."""
     questions = pd.unique(pd.Series(questions).str.strip())
     lemma_of = lemmas(questions, nlp)

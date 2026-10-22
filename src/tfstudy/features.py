@@ -1,7 +1,7 @@
 """The 28 hand-crafted features of a question pair (list and sources in notes/features_to_explore_first.md).
 
 Two features need word counts (weighted_overlap, tfidf_cosine). The counts are learned by WordStats from the questions
-it is given, so give it training questions only; test pairs only go through pair_features.
+it is given, so give it training questions only; test pairs only go through make_features.
 """
 import collections
 import difflib
@@ -26,27 +26,33 @@ FEATURES = [
 
 
 def ratio(a, b):
-    return a / b if b else 0.0                      # a division by zero gives 0
+    """a / b, and 0 when b is 0."""
+    return a / b if b else 0.0
 
 
 def jaccard(a, b):
+    """Shared items divided by all different items."""
     a, b = set(a), set(b)
     return ratio(len(a & b), len(a | b))
 
 
 def ngrams(words, n):
+    """Consecutive groups of n words."""
     return [tuple(words[i:i + n]) for i in range(len(words) - n + 1)]
 
 
 def common_share(a, b):
+    """Shared words divided by the word count of the longer question."""
     return ratio(len(set(a) & set(b)), max(len(a), len(b)))
 
 
 def numbers(tokens):
+    """The number tokens of a question."""
     return {w for w in tokens if w[0].isdigit()}
 
 
 def lc_substring(a, b):
+    """Longest run of characters in both strings, divided by the shorter string's length."""
     if not a or not b:
         return 0.0
     m = difflib.SequenceMatcher(None, a, b, autojunk=False).find_longest_match(0, len(a), 0, len(b))
@@ -71,12 +77,14 @@ class WordStats:
         return math.log((self.total + 1) / (self.counts.get(word, 0) + 1))
 
     def weighted_overlap(self, a, b):
+        """Shared weight over the weight of each question, both ways, combined as a harmonic mean."""
         sa, sb = set(a), set(b)
         shared = sum(self.ic(w) for w in sa & sb)
         p, q = ratio(shared, sum(self.ic(w) for w in sa)), ratio(shared, sum(self.ic(w) for w in sb))
         return ratio(2 * p * q, p + q)
 
     def tfidf_cosine(self, lists_a, lists_b):
+        """Cosine of the TF-IDF vectors, one value per pair."""
         A, B = self.tfidf.transform(lists_a), self.tfidf.transform(lists_b)
         return np.asarray(A.multiply(B).sum(axis=1)).ravel()
 
@@ -89,7 +97,7 @@ def lookup(forms, questions):
     return f
 
 
-def pair_features(first, second, stats):
+def make_features(first, second, stats):
     """28 features for aligned rows of two lookup() tables. Nothing is learned here."""
     tfidf = stats.tfidf_cosine(first.lemmas.tolist(), second.lemmas.tolist())
     rows = []
