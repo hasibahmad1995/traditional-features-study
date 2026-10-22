@@ -8,10 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
 MAIN = ["qqp_eval_30k", "mrpc_all", "paws_20k"]
 # the only notebooks and scripts allowed to open a main part
-MAY_OPEN_MAIN = {"look_at_the_data", "other_datasets_sampling", "other_datasets_exploration", "text_forms", "encoders",
+MAY_OPEN_MAIN = {"look_at_the_data", "other_datasets_sampling", "other_datasets_exploration", "other_datasets_text_forms", "other_datasets_vectors", "other_datasets_splits", "text_forms", "encoders",
                  "splits", "stage1_results", "timing", "run_stage1"}
 # notebooks that look at the pairs without ever loading the label column
-LABEL_FREE = {"other_datasets_exploration"}
+LABEL_FREE = {"other_datasets_exploration", "other_datasets_text_forms", "other_datasets_vectors"}
 
 
 def test_quora_parts_share_nothing():

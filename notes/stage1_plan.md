@@ -62,3 +62,16 @@ Written before any test score was opened. They are not changed after seeing the 
 * Nothing is added after the fact: no extra models, no dropped splits, no new thresholds.
 * Limits to state in the report: one sample of 30,000 pairs from one dataset; the 10 splits overlap, so the corrected test is an
   approximation; SBERT may have seen Quora pairs in training; the threshold is fixed at 0.5; 20 Optuna tries per run.
+
+## MRPC and PAWS
+The same Stage 1, on two more datasets, to see if the result holds outside Quora.
+* Data: all 5,801 MRPC pairs (`mrpc_all`) and 20,000 PAWS pairs (`paws_20k`, drawn by whole groups with the paraphrase share kept
+  at 44.2%). No tuning part: nothing is explored or tuned on them with labels. Preprocessing and the 28 hand-crafted features are as
+  set on Quora. The only addition is `join_pieces` (the space before 's 'm 're 've 'll 'd n't and 't after an n is removed), found
+  by looking at the text without labels. Quora's tokens are unchanged by it.
+* Same 10 grouped splits made by `make_splits`, the same nine tables, four models, Optuna (20 tries, 5-fold inside training) and
+  F1 at 0.5. Nothing is chosen from test scores.
+* Same analysis rules as above, one dataset at a time (the Holm correction is within each dataset's 16 comparisons).
+* Scores are not compared across datasets, because the paraphrase shares differ (Quora 34%, MRPC 67%, PAWS 44%). What is compared
+  is the gain from the hand-crafted features inside each dataset.
+* Order: MRPC first (small), then PAWS. Results in `results/mrpc_all` and `results/paws_20k`.

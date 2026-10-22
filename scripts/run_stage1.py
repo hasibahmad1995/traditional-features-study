@@ -1,7 +1,7 @@
 """Runs Stage 1 as set out in notes/stage1_plan.md, several splits at a time.
 
-    python scripts/run_stage1.py --which eval_30k --splits 0-9 --workers 4 > results/stage1/run.log
-    python scripts/run_stage1.py --which tune_6k --practice --trials 3 --folds 3 --workers 1 --threads 8 --out results/practice
+    python scripts/run_stage1.py --which qqp_eval_30k --splits 0-9 --workers 4 > results/stage1/run.log
+    python scripts/run_stage1.py --which qqp_tune_6k --practice --trials 3 --folds 3 --workers 1 --threads 8 --out results/practice
 """
 import argparse
 import ctypes
@@ -21,16 +21,16 @@ ENCODERS = ["sbert", "raw_minilm", "glove-100", "glove-300"]
 
 
 def load(which):
-    pairs = pd.read_parquet(PROC / f"qqp_{which}.parquet")
-    forms = pd.read_parquet(PROC / f"qqp_{which}_text_forms.parquet")
-    vectors = {e: np.load(PROC / f"qqp_{which}_vectors_{e}.npy") for e in ENCODERS}
+    pairs = pd.read_parquet(PROC / f"{which}.parquet")
+    forms = pd.read_parquet(PROC / f"{which}_text_forms.parquet")
+    vectors = {e: np.load(PROC / f"{which}_vectors_{e}.npy") for e in ENCODERS}
     return pairs, forms, vectors
 
 
 def get_split(which, pairs, split, practice):
     if practice:                                      # a single split made on the fly, only to see that the code runs
         return make_splits(pairs.is_duplicate.values, pairs.group.values, n_splits=1)[0]
-    saved = np.load(PROC / f"qqp_{which}_splits.npz")
+    saved = np.load(PROC / f"{which}_splits.npz")
     return saved[f"train_{split}"], saved[f"test_{split}"]
 
 
@@ -47,7 +47,7 @@ def work(job):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--which", default="eval_30k")
+    ap.add_argument("--which", default="qqp_eval_30k")   # also mrpc_all, paws_20k
     ap.add_argument("--splits", default="0-9")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--threads", type=int, default=4)
