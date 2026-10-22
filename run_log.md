@@ -13,3 +13,5 @@ One line per run: date, notebook, what was run, where the output is.
 2026-10-22 traditional_features: built the 28 features on the 6,000 tuning pairs, looked at them by label and their correlation. Figures: figures/features_by_label.png, figures/features_correlation.png.
 
 2026-10-22 encoders: SBERT, raw MiniLM, GloVe-100 and GloVe-300 (GloVe on tokens without stopwords) vectors for the 8,545 tuning questions (GPU), cosine per pair. Figure: figures/encoders_cosine_by_label.png. Vectors saved in data/processed (not committed).
+
+2026-10-22 text_forms: same cleaning run on the 30,000 test pairs (42,766 different questions, none shared with the tuning set). Output: data/processed/qqp_eval_30k_text_forms.parquet. Only question text read, no labels.
