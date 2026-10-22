@@ -23,3 +23,5 @@ One line per run: date, notebook, what was run, where the output is.
 2026-10-22 renamed the functions and tests to short names with docstrings (expand, quotes, load_spacy, make_forms, make_features, n_pieces); the three notebooks were rerun and give the same numbers; 20 tests pass.
 
 2026-10-22 splits: 10 random grouped train/test splits of the 30,000 pairs (src/tfstudy/splits.py, tests/test_splits.py). A draw is kept only if the test part is about 6,000 pairs with the same duplicate share (within 0.5 points). Saved in data/processed/qqp_eval_30k_splits.npz. No model run, no scores looked at.
+
+2026-10-22 timing: one fit on about 24,000 training pairs takes 0.2 to 1.7 s; Stage 1 with Optuna estimated at about 3 hours for 10 splits. Only training rows of split 0 used, nothing scored.
