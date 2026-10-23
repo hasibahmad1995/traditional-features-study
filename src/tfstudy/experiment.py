@@ -41,9 +41,11 @@ def tune(model, X, y, groups, trials=20, folds=5, seed=0, threads=4):
     """Optuna inside the training pairs: each set of settings is scored by grouped k-fold F1. Returns (settings, F1)."""
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     X = np.asarray(X, dtype=float)
+    # the folds are made once, so every set of settings is scored on the same folds; linked pairs stay in one fold
     parts = list(StratifiedGroupKFold(folds, shuffle=True, random_state=seed).split(X, y, groups))
 
     def objective(trial):
+        """Mean F1 over the folds for the settings of this trial."""
         params = suggest(model, trial, X.shape[1])
         f1s = []
         for a, b in parts:
@@ -53,6 +55,7 @@ def tune(model, X, y, groups, trials=20, folds=5, seed=0, threads=4):
 
     study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=seed))
     study.optimize(objective, n_trials=trials)
+    # subsample_freq is fixed in suggest() and not searched, so it is not in best_params and is added back
     return {**study.best_params, **({"subsample_freq": 1} if model == "LightGBM" else {})}, study.best_value
 
 

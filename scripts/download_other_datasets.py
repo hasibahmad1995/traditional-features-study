@@ -19,6 +19,7 @@ def one_table(path, name):
 
 
 def main():
+    """Saves mrpc_full.parquet and paws_full.parquet in the folder given by --out (default data/raw)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "data" / "raw"))
     out = Path(ap.parse_args().out)

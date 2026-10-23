@@ -22,6 +22,7 @@ def join_pieces(text):
 def expand(text):
     """don't -> do not, I'm -> I am, what's -> what is, india's -> india. 'd is left alone."""
     def cap(m, new):
+        """The replacement, with a capital if the matched word had one."""
         return new.capitalize() if m.group(0)[0].isupper() else new
 
     for old, new in [("won't", "will not"), ("can't", "can not"), ("shan't", "shall not"), ("ain't", "is not")]:

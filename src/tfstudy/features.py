@@ -13,6 +13,7 @@ from rapidfuzz import fuzz
 from rapidfuzz.distance import Levenshtein
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+# cue words of the two negation features; n't has already become "not" in the preprocessing
 NEGATION = {"not", "no", "never", "nor", "cannot", "without"}
 LIST_COLUMNS = ["tokens", "tokens_nostop", "lemmas", "lemmas_nostop"]
 
@@ -60,6 +61,7 @@ def lc_substring(a, b):
 
 
 def _same(x):
+    """Returns its input. TfidfVectorizer gets it as tokenizer and preprocessor, because the lemma lists are already words."""
     return x
 
 
@@ -67,6 +69,7 @@ class WordStats:
     """Word counts and TF-IDF weights, learned from the lemma lists it is given (training questions only)."""
 
     def __init__(self, lemma_lists):
+        """Counts every lemma and fits the TF-IDF weights on the given lists."""
         lists = [list(x) for x in lemma_lists]
         self.counts = collections.Counter(w for words in lists for w in words)
         self.total = sum(self.counts.values())
@@ -106,7 +109,7 @@ def make_features(first, second, stats):
         na, nb = numbers(a.tokens), numbers(b.tokens)
         ga, gb = any(w in NEGATION for w in a.tokens), any(w in NEGATION for w in b.tokens)
         longest = max(len(a.joined), len(b.joined))
-        rows.append([
+        rows.append([                       # the values follow the order of FEATURES
             ca, cb, abs(ca - cb), len(a.tokens), len(b.tokens), abs(len(a.tokens) - len(b.tokens)), ratio(min(ca, cb), max(ca, cb)),
             len(set(a.lemmas) & set(b.lemmas)), common_share(a.lemmas, b.lemmas), jaccard(a.lemmas, b.lemmas),
             len(set(a.lemmas_nostop) & set(b.lemmas_nostop)), common_share(a.lemmas_nostop, b.lemmas_nostop),
@@ -117,8 +120,8 @@ def make_features(first, second, stats):
             fuzz.token_sort_ratio(a.joined, b.joined), fuzz.token_set_ratio(a.joined, b.joined),
             Levenshtein.normalized_similarity(a.joined, b.joined) if longest else 0.0,
             lc_substring(a.joined, b.joined),
-            tfidf[i], int(ga != gb), int(ga and gb),
-            int(bool(na & nb)), int(bool(na) and bool(nb) and na != nb),
+            tfidf[i], int(ga != gb), int(ga and gb),                              # negation in one / in both
+            int(bool(na & nb)), int(bool(na) and bool(nb) and na != nb),          # a shared number / both have numbers, not the same
             int(bool(a.lemmas) and bool(b.lemmas) and a.lemmas[-1] == b.lemmas[-1]),
         ])
     return pd.DataFrame(rows, columns=FEATURES)

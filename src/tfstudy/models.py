@@ -8,7 +8,8 @@ MODELS = ["Random Forest", "XGBoost", "LightGBM", "CatBoost"]
 
 
 def suggest(model, trial, n_columns):
-    """One set of settings for `model` from an Optuna trial. The keys are the model's own argument names."""
+    """One set of settings for `model` from an Optuna trial. The keys are the model's own argument names.
+    The column-sampling settings are left out when the table has one column (the cosine alone), where they mean nothing."""
     if model == "Random Forest":
         p = {"n_estimators": trial.suggest_int("n_estimators", 100, 500),
              "max_depth": trial.suggest_int("max_depth", 3, 30),
@@ -28,7 +29,8 @@ def suggest(model, trial, n_columns):
              "num_leaves": trial.suggest_int("num_leaves", 15, 127),
              "learning_rate": trial.suggest_float("learning_rate", 0.01, 0.3, log=True),
              "min_child_samples": trial.suggest_int("min_child_samples", 5, 50),
-             "subsample": trial.suggest_float("subsample", 0.6, 1.0), "subsample_freq": 1}
+             "subsample": trial.suggest_float("subsample", 0.6, 1.0),
+             "subsample_freq": 1}          # LightGBM ignores subsample unless this is above 0
         if n_columns > 1:
             p["colsample_bytree"] = trial.suggest_float("colsample_bytree", 0.5, 1.0)
     elif model == "CatBoost":
@@ -50,5 +52,6 @@ def build(model, params, threads=4, seed=0):
     if model == "LightGBM":
         return LGBMClassifier(**params, n_jobs=threads, random_state=seed, verbose=-1)
     if model == "CatBoost":
+        # allow_writing_files=False: no catboost_info folder is written
         return CatBoostClassifier(**params, thread_count=threads, random_seed=seed, verbose=0, allow_writing_files=False)
     raise ValueError(model)

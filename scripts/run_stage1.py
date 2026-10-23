@@ -21,6 +21,7 @@ ENCODERS = ["sbert", "raw_minilm", "glove-100", "glove-300"]
 
 
 def load(which):
+    """The pairs, the text forms and the four encoder vectors of one dataset (file stem `which`)."""
     pairs = pd.read_parquet(PROC / f"{which}.parquet")
     forms = pd.read_parquet(PROC / f"{which}_text_forms.parquet")
     vectors = {e: np.load(PROC / f"{which}_vectors_{e}.npy") for e in ENCODERS}
@@ -28,13 +29,15 @@ def load(which):
 
 
 def get_split(which, pairs, split, practice):
-    if practice:                                      # a single split made on the fly, only to see that the code runs
+    """Train and test row numbers of one split, read from the saved splits file."""
+    if practice:                                    # a single split made on the fly, only to see that the code runs
         return make_splits(pairs.is_duplicate.values, pairs.group.values, n_splits=1)[0]
     saved = np.load(PROC / f"{which}_splits.npz")
     return saved[f"train_{split}"], saved[f"test_{split}"]
 
 
 def work(job):
+    """One split from start to end. Each worker process loads its own copy of the data."""
     which, split, practice, out, trials, folds, threads = job
     pairs, forms, vectors = load(which)
     train_rows, test_rows = get_split(which, pairs, split, practice)
@@ -46,6 +49,7 @@ def work(job):
 
 
 def main():
+    """Reads the options and runs the splits, several at a time."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--which", default="qqp_eval_30k")   # also mrpc_all, paws_20k
     ap.add_argument("--splits", default="0-9")

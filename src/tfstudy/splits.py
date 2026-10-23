@@ -10,7 +10,7 @@ def make_splits(labels, groups, n_splits=10, test_share=0.2, seed=0, share_tol=0
     labels = np.asarray(labels)
     n, overall = len(labels), labels.mean()
     target = test_share * n
-    out, draw = [], seed
+    out, draw = [], seed                                  # the draw number is the random seed of one attempt
     while len(out) < n_splits:
         if draw - seed > 10_000:
             raise RuntimeError("no split found within the tolerance")
