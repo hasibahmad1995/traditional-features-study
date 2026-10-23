@@ -7,6 +7,15 @@ name = "tfstudy"
 version = "0.1.0"
 description = "Do hand-crafted features add anything on top of a sentence encoder? (duplicate question detection)"
 requires-python = ">=3.12"
+dependencies = [
+    "numpy", "pandas", "pyarrow", "scipy", "scikit-learn", "matplotlib",
+    "xgboost", "lightgbm", "catboost", "optuna", "rapidfuzz", "nltk", "spacy",
+    "torch", "transformers", "sentence-transformers", "datasets", "huggingface_hub",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter", "nbformat", "nbconvert"]
+gpu = ["cupy-cuda12x"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

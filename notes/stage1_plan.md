@@ -75,3 +75,15 @@ The same Stage 1, on two more datasets, to see if the result holds outside Quora
 * Scores are not compared across datasets, because the paraphrase shares differ (Quora 34%, MRPC 67%, PAWS 44%). What is compared
   is the gain from the hand-crafted features inside each dataset.
 * Order: MRPC first (small), then PAWS. Results in `results/mrpc_all` and `results/paws_20k`.
+
+## Added after the results were seen
+These were not in the plan above. They were added after the scores were opened, so they are descriptions and not pre-planned tests.
+* The other direction: cosine + 28 hand-crafted features minus the 28 features alone, same test and same Holm correction, all
+  three datasets, from the saved runs. Result in `notebooks/other_datasets_results.ipynb`.
+* SBERT and Quora: how many of our evaluation pairs are in a Hub copy of Quora duplicate pairs in SBERT's training format
+  (`notebooks/sbert_quora_overlap.ipynb`). It is a similar file, not shown to be the exact rows SBERT used.
+* PAWS: each hand-crafted feature and each cosine alone, and word overlap in the three datasets, on the training pairs of split 0
+  (`notebooks/paws_why_large_gain.ipynb`, `notebooks/datasets_compared.ipynb`).
+
+Not done: a threshold chosen inside training, a control with random columns instead of the features, a look at how similar the
+28 features are to each other, and Stage 2 (the whole encoder vector instead of one cosine).

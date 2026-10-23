@@ -33,3 +33,13 @@ One line per run: date, notebook, what was run, where the output is.
 2026-10-22 stage 1 real run finished 16:43 (466 min). 360 rows, 10 splits, no errors. Analysis in notebooks/stage1_results.ipynb, rules in notes/stage1_plan.md. Cosine + hand-crafted features beat cosine alone in all 16 encoder x model comparisons, in all 10 splits each (SBERT about +4.5 F1 points).
 
 2026-10-23 stage 1 finished on MRPC (141 min) and PAWS (411 min), 360 rows each, no errors. Analysis in notebooks/other_datasets_results.ipynb. Cosine + hand-crafted features beat cosine alone in all 16 comparisons on both. On PAWS the cosines are near chance and the 28 features alone reach AUC about 89.
+
+2026-10-23 other direction: cosine + 28 hand-crafted features minus the 28 features alone, same test and Holm correction, all three datasets, from the saved runs (no new runs). Clear only for SBERT on Quora (+11.3 to +11.7 F1). MRPC and PAWS: no clear F1 change. Added after the first results were seen. In notebooks/other_datasets_results.ipynb.
+
+2026-10-23 SBERT and Quora: the model card lists Quora Question Triplets (103,663). The Hub file sentence-transformers/quora-duplicates, config triplet (101,762 rows, not shown to be the same rows) holds 23.5% of our 30,000 evaluation pairs as a duplicate pair. No label was read. Not measured: whether this raised SBERT's score. Notebook sbert_quora_overlap.
+
+2026-10-23 PAWS, each feature and each cosine alone (split 0 training pairs): SBERT cosine AUC 0.63, other cosines 0.50 to 0.56; six features at 0.72 to 0.78, the order-free word-overlap features at 0.49 to 0.50. Notebook paws_why_large_gain.
+
+2026-10-23 word overlap in the three datasets (split 0 training pairs): PAWS pairs of both classes have a median jaccard of 0.89, Quora and MRPC differ by class. Notebook datasets_compared.
+
+2026-10-24 clean-up: package list in pyproject.toml and requirements.txt, scripts/download_other_datasets.py (it gives the same mrpc_full and paws_full files as the ones used; checked by comparing the tables), README, notes added to stage1_plan.md. No result file or model code was changed.

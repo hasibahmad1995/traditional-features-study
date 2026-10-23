@@ -1,0 +1,116 @@
+# Hand-crafted features on top of a sentence encoder
+
+This project redoes one experiment from my MSc thesis (University of Helsinki) with proper splits and statistics. The thesis
+asked whether hand-crafted text-similarity features still help when a sentence encoder is already used for duplicate question
+detection. Here the question is asked again on three datasets, and every step is written down so it can be traced.
+
+## The question
+
+Does a tree model get better when the 28 hand-crafted features are added to the cosine similarity of an encoder? Each encoder
+is squeezed into one number, the cosine of the two sentence vectors. This is the setting of the thesis ("Stage 1"). Using the
+whole encoder vector ("Stage 2") is not done yet.
+
+* Encoders: SBERT `all-MiniLM-L6-v2`, the same network without the sentence training (`nreimers/MiniLM-L6-H384-uncased`, mean
+  pooling), GloVe-100 and GloVe-300.
+* Models: Random Forest, XGBoost, LightGBM, CatBoost.
+* Tables per split: the 28 features alone; for each encoder the cosine alone and the cosine plus the 28 features.
+  9 tables x 4 models = 36 runs per split.
+* The 28 features are listed in `notes/traditional_features_survey.md` and `src/tfstudy/features.py`.
+
+## Data
+
+| Dataset | Pairs used | Paraphrase share | How taken |
+|---|---|---|---|
+| Quora Question Pairs | 30,000 (plus a separate 6,000 used only to explore preprocessing and features) | 34.2% | random, whole groups of linked pairs; groups above 1,000 pairs left out |
+| MRPC (GLUE) | 5,801 (all) | 67.2% | none |
+| PAWS-Wiki, `labeled_final` | 20,000 | 44.2% | whole groups, paraphrase share kept |
+
+A "group" is a set of pairs tied together by a shared question or sentence. A group is never split between training and test.
+MRPC and PAWS have no tuning part, since they are small; only label-free looks (missing values, odd text) were used there.
+The scores of different datasets cannot be compared with each other, because the paraphrase shares differ. Always answering
+"paraphrase" gives an F1 of about 51 on Quora, 80.4 on MRPC and 61.3 on PAWS.
+
+## Method
+
+* 10 random grouped train/test splits per dataset (about 80% / 20%).
+* Everything learned from data comes from the training part of the split: word counts for two of the features, the settings
+  of the models, the model itself. Test labels are used only for the final score. Tests in `tests/` check the main leak points.
+* Settings: Optuna, 20 tries per run, 5-fold grouped cross-validation inside the training pairs, F1 at threshold 0.5.
+* Comparison: for each encoder and model, the difference between two tables in each of the 10 splits. The corrected resampled
+  t-test (Nadeau and Bengio) gives the p-value and the 95% interval. The split is the replicate, not the model. Holm correction
+  within the 16 comparisons of a dataset. All comparisons are reported. The rules are in `notes/stage1_plan.md`, written
+  before any test score was opened.
+
+## Results
+
+All numbers are F1 points (x100), from `notebooks/stage1_results.ipynb` and `notebooks/other_datasets_results.ipynb`.
+
+**Adding the 28 features to the cosine** (range over the four models; all 48 comparisons are clear after Holm):
+
+| Encoder | Quora | MRPC | PAWS |
+|---|---|---|---|
+| SBERT | +4.4 to +4.8 | +1.8 to +2.3 | +31.5 to +33.6 |
+| raw MiniLM | +9.9 to +12.9 | +2.8 to +3.3 | +36.5 to +43.8 |
+| GloVe-100 | +11.5 to +18.4 | +3.8 to +3.9 | +55.5 to +64.2 |
+| GloVe-300 | +9.4 to +15.9 | +3.1 to +3.9 | +54.0 to +63.2 |
+
+The weaker the cosine, the bigger the gain. On PAWS the cosines alone are close to chance (AUC 0.50 to 0.63 on training
+pairs), so the large gains mostly show a weak starting point. In the same pairs, six of the 28 features (partial fuzzy match,
+fuzzy ratio, longest common substring, trigram overlap, edit distance, bigram overlap) have an AUC of 0.72 to 0.78 alone,
+while the features that only count shared words are at 0.49 to 0.50. In PAWS the two sentences of a pair share nearly all
+their words in both classes (median jaccard 0.89), which is not the case in Quora and MRPC.
+
+**The other direction: adding the cosine to the 28 features** (added after the first results were seen):
+
+| | F1 change | Clear after Holm |
+|---|---|---|
+| Quora, SBERT | +11.3 to +11.7 | yes, all four models |
+| Quora, other encoders | +0.1 to +0.7 | none |
+| MRPC | -0.3 to +0.5 | none |
+| PAWS | -0.2 to +0.7 | none |
+
+"Not clear" means the data cannot tell it from zero. On MRPC and PAWS the intervals are about one point wide.
+
+## Limits
+
+* One sample per dataset, and the 10 splits overlap, so the corrected test is approximate.
+* SBERT and Quora: the model card of SBERT lists Quora Question Triplets (103,663) as training data. A similar file on the
+  Hugging Face Hub (101,762 triplets, not shown to be the same rows) contains 23.5% of our Quora pairs as duplicate pairs. I did
+  not measure whether this raised SBERT's score, so the SBERT result on Quora stays an open point.
+* Each encoder is reduced to one cosine. The conclusions are about that number, not about the whole encoder.
+* Threshold fixed at 0.5, 20 tries per run. In about a third of the Quora runs a chosen setting sat at the edge of its search
+  range (tree depth, learning rate and minimum child weight). The inner cross-validation F1 was about 1.3 to 1.8 points below the test F1 on
+  Quora and within one point on MRPC and PAWS, so the tuning did not over-fit.
+* PAWS pairs are built so that both classes share almost all their words. The PAWS results describe that dataset.
+* Small known issues in the text handling: the word splitter cuts words at accented letters; spaCy lemmatises "best" as "good"
+  and "better" as "well"; `'d` is not expanded; numbers written as words are missed by the number features; initials such as
+  "U.S." and decades such as "1980s" leave single letters in MRPC and PAWS.
+
+## Not done
+
+A threshold chosen inside training; a control that adds random columns instead of the features; a look at how similar the
+28 features are to each other; Stage 2; the question why SBERT beats GloVe.
+
+## Reproducing
+
+1. `pip install -e ".[dev]"` (exact versions used are in `requirements.txt`), then `python -m spacy download en_core_web_trf`.
+   Download `glove.6B.zip` from https://nlp.stanford.edu/projects/glove/ into `data/raw/glove/`.
+2. Quora: run the notebooks `look_at_the_data` (downloads Quora and draws the 30,000 and 6,000 samples), `text_forms`,
+   `encoders`, `splits`.
+3. MRPC and PAWS: `python scripts/download_other_datasets.py`, then the notebooks `other_datasets_sampling`,
+   `other_datasets_text_forms`, `other_datasets_vectors`, `other_datasets_splits`.
+4. Stage 1, for each dataset (on the laptop used here, 4 splits at a time: 466 min for Quora, 141 for MRPC, 411 for PAWS):
+   `python scripts/run_stage1.py --which qqp_eval_30k --out results/stage1`, and the same with `--which mrpc_all --out results/mrpc_all`
+   and `--which paws_20k --out results/paws_20k`. Finished runs are skipped when it is started again.
+5. Analysis: `stage1_results`, `other_datasets_results`, and the looks `paws_why_large_gain`, `datasets_compared`, `sbert_quora_overlap`.
+6. Tests: `pytest`. The one test that needs the data files is skipped when they are not there.
+
+The data are not in the repository. The result files of all runs are in `results/`.
+
+## Folders
+
+* `src/tfstudy/`: preprocessing, features, encoders, splits, models, one-split runner, analysis.
+* `scripts/`: the Stage 1 runner and the download script.
+* `notebooks/`: the work in order, with the figures also saved in `figures/`.
+* `notes/`: the plan, the preprocessing rules, the feature list and the literature survey.
+* `run_log.md`: one line per run.
