@@ -19,13 +19,33 @@ whole encoder vector ("Stage 2") is not done yet.
 
 ## Data
 
+Each dataset is a list of sentence pairs. A pair is labelled as a paraphrase (the two sentences mean the same) or not.
+
+* **Quora Question Pairs.** Pairs of questions from the Quora website. Quora created the data for a Kaggle competition (card of
+  the Hugging Face copy). The full set has 404,290 pairs, 36.9% of them labelled duplicate. The questions are short (median
+  10 words). The card does not say how the labels were made.
+* **MRPC (Microsoft Research Paraphrase Corpus).** Sentence pairs "automatically extracted from online news sources, with human
+  annotations for whether the sentences in the pair are semantically equivalent" (card of GLUE, which cites Dolan and Brockett
+  2005). 5,801 pairs, 67.2% paraphrase. The sentences are longer (median 22 words).
+* **PAWS-Wiki.** Sentence pairs built from Wikipedia text so that pairs of both kinds share most of their words. The authors made
+  them by swapping words, which keeps the same words in a different order, and by back-translation, and five people judged each
+  pair (card of PAWS, Zhang, Baldridge and He 2019). The card gives this kind of pair as the motivation: "flights from New York to
+  Florida" and "flights from Florida to New York" use the same words and do not mean the same. I use the `labeled_final` version:
+  65,401 pairs, 44.2% paraphrase, median 21 words.
+
+What I took from each:
+
 | Dataset | Pairs used | Paraphrase share | How taken |
 |---|---|---|---|
-| Quora Question Pairs | 30,000 (plus a separate 6,000 used only to explore preprocessing and features) | 34.2% | random, whole groups of linked pairs; groups above 1,000 pairs left out |
-| MRPC (GLUE) | 5,801 (all) | 67.2% | none |
-| PAWS-Wiki, `labeled_final` | 20,000 | 44.2% | whole groups, paraphrase share kept |
+| Quora | 30,000 (plus a separate 6,000 used only to explore preprocessing and features) | 34.2% | random, whole groups of linked pairs; groups above 1,000 pairs left out |
+| MRPC | 5,801 (all) | 67.2% | none |
+| PAWS-Wiki | 20,000 | 44.2% | whole groups, paraphrase share kept |
 
-A "group" is a set of pairs tied together by a shared question or sentence. A group is never split between training and test.
+**Groups.** A group is a set of pairs tied together by shared questions. Take the pairs (A, B), (B, C), (C, D) and (E, F). The
+first three are one group, because B and C each appear in two pairs. (E, F) is a group of its own. If (A, B) were in the
+training part and (C, D) in the test part, the model would see B and C in training and be tested on them again. So a group is
+never split between training and test. In Quora, groups above 1,000 pairs were left out, which removed 8.5% of the pairs.
+
 MRPC and PAWS have no tuning part, since they are small; only label-free looks (missing values, odd text) were used there.
 The scores of different datasets cannot be compared with each other, because the paraphrase shares differ. Always answering
 "paraphrase" gives an F1 of about 51 on Quora, 80.4 on MRPC and 61.3 on PAWS.
@@ -36,10 +56,17 @@ The scores of different datasets cannot be compared with each other, because the
 * Everything learned from data comes from the training part of the split: word counts for two of the features, the settings
   of the models, the model itself. Test labels are used only for the final score. Tests in `tests/` check the main leak points.
 * Settings: Optuna, 20 tries per run, 5-fold grouped cross-validation inside the training pairs, F1 at threshold 0.5.
-* Comparison: for each encoder and model, the difference between two tables in each of the 10 splits. The corrected resampled
-  t-test (Nadeau and Bengio) gives the p-value and the 95% interval. The split is the replicate, not the model. Holm correction
-  within the 16 comparisons of a dataset. All comparisons are reported. The rules are in `notes/stage1_plan.md`, written
-  before any test score was opened.
+* Comparison: for each encoder and model, I take the difference in F1 between two tables in each of the 10 splits and test
+  whether the average difference is above zero. The test is the corrected resampled t-test of Nadeau and Bengio. An ordinary
+  t-test treats the 10 splits as independent, but their training parts share most of their pairs, so it would be too sure of
+  itself. The correction makes the interval wider to allow for that. The split is the repeat, not the model.
+* Many comparisons at once: a dataset has 16 comparisons in each direction (4 encoders x 4 models). If each were tested at the
+  usual 5% level and nothing were going on, the chance that at least one looks clear by luck would be about 56% (this is
+  1 - 0.95^16, if the tests were independent). The Holm correction (Holm 1979) stops that. The p-values are sorted from
+  smallest to largest; the smallest is multiplied by 16, the next by 15, and so on down to 1; a value is never smaller than the
+  one before it and is capped at 1. A comparison counts as clear only if its adjusted p-value is below 0.05. Then the chance of
+  even one false alarm among the 16 stays at 5%.
+* All comparisons are reported. The rules are in `notes/stage1_plan.md`, written before any test score was opened.
 
 ## Results
 
@@ -73,7 +100,10 @@ their words in both classes (median jaccard 0.89), which is not the case in Quor
 
 ## Limits
 
-* One sample per dataset, and the 10 splits overlap, so the corrected test is approximate.
+* One sample per dataset: 30,000 Quora pairs, 20,000 PAWS pairs, and all of MRPC. Another sample could give somewhat different
+  numbers. The 10 train/test splits come from the same pairs, so two training parts share most of their pairs and the 10
+  scores are not independent. The correction of Nadeau and Bengio widens the interval to allow for this, but it is an
+  approximation, not an exact fix.
 * SBERT and Quora: the model card of SBERT lists Quora Question Triplets (103,663) as training data. A similar file on the
   Hugging Face Hub (101,762 triplets, not shown to be the same rows) contains 23.5% of our Quora pairs as duplicate pairs. I did
   not measure whether this raised SBERT's score, so the SBERT result on Quora stays an open point.
