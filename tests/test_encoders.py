@@ -22,7 +22,7 @@ def test_zero_vector():
     assert not out.any()
 
 
-def test_average_alone():
+def test_batch():
     """A question's vector does not depend on the other questions in the batch."""
     vectors = {"a": np.array([1.0, 0.0], dtype=np.float32), "b": np.array([0.0, 2.0], dtype=np.float32)}
     alone = average([["a", "b"]], vectors, 2)

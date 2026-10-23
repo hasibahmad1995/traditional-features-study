@@ -4,7 +4,7 @@ import pandas as pd
 from tfstudy.analysis import compare, corrected_test, holm
 
 
-def test_corrected_test_by_hand():
+def test_t_by_hand():
     """Mean, standard error and t of ten made-up differences, worked out by hand."""
     d = np.array([0.03, 0.01] * 5)                       # mean 0.02, sd 0.01054...
     mean, lo, hi, p = corrected_test(d, ratio=0.25)
@@ -13,7 +13,7 @@ def test_corrected_test_by_hand():
     assert np.isclose(p, 0.01071, atol=2e-3) or 0 < p < 0.05
 
 
-def test_correction_widens_the_interval():
+def test_wider():
     """The corrected test is less sure than the plain paired t-test."""
     d = np.array([0.02, 0.03, 0.01, 0.025, 0.015, 0.02, 0.03, 0.01, 0.02, 0.025])
     _, lo, hi, _ = corrected_test(d, ratio=0.25)
@@ -26,7 +26,7 @@ def test_holm():
     assert np.allclose(holm([0.01, 0.02, 0.5]), [0.03, 0.04, 0.5])
 
 
-def test_compare_signs():
+def test_signs():
     """A table that is better by 0.05 in every split gives a positive mean and 10 positive splits."""
     rows = []
     for s in range(10):

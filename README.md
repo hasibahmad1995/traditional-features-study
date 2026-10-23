@@ -15,7 +15,7 @@ whole encoder vector ("Stage 2") is not done yet.
 * Models: Random Forest, XGBoost, LightGBM, CatBoost.
 * Tables per split: the 28 features alone; for each encoder the cosine alone and the cosine plus the 28 features.
   9 tables x 4 models = 36 runs per split.
-* The 28 features are listed in `notes/traditional_features_survey.md` and `src/tfstudy/features.py`.
+* The 28 features are listed in `notes/features_survey.md` and `src/tfstudy/features.py`.
 
 ## Data
 
@@ -43,7 +43,7 @@ The scores of different datasets cannot be compared with each other, because the
 
 ## Results
 
-All numbers are F1 points (x100), from `notebooks/stage1_results.ipynb` and `notebooks/other_datasets_results.ipynb`.
+All numbers are F1 points (x100), from `notebooks/stage1_results.ipynb` and `notebooks/mrpc_paws_results.ipynb`.
 
 **Adding the 28 features to the cosine** (range over the four models; all 48 comparisons are clear after Holm):
 
@@ -97,12 +97,12 @@ A threshold chosen inside training; a control that adds random columns instead o
    Download `glove.6B.zip` from https://nlp.stanford.edu/projects/glove/ into `data/raw/glove/`.
 2. Quora: run the notebooks `look_at_the_data` (downloads Quora and draws the 30,000 and 6,000 samples), `text_forms`,
    `encoders`, `splits`.
-3. MRPC and PAWS: `python scripts/download_other_datasets.py`, then the notebooks `other_datasets_sampling`,
-   `other_datasets_text_forms`, `other_datasets_vectors`, `other_datasets_splits`.
+3. MRPC and PAWS: `python scripts/download_mrpc_paws.py`, then the notebooks `mrpc_paws_sampling`,
+   `mrpc_paws_text_forms`, `mrpc_paws_vectors`, `mrpc_paws_splits`.
 4. Stage 1, for each dataset (on the laptop used here, 4 splits at a time: 466 min for Quora, 141 for MRPC, 411 for PAWS):
    `python scripts/run_stage1.py --which qqp_eval_30k --out results/stage1`, and the same with `--which mrpc_all --out results/mrpc_all`
    and `--which paws_20k --out results/paws_20k`. Finished runs are skipped when it is started again.
-5. Analysis: `stage1_results`, `other_datasets_results`, and the looks `paws_why_large_gain`, `datasets_compared`, `sbert_quora_overlap`.
+5. Analysis: `stage1_results`, `mrpc_paws_results`, and the looks `paws_alone`, `word_overlap`, `sbert_overlap`.
 6. Tests: `pytest`. The one test that needs the data files is skipped when they are not there.
 
 The data are not in the repository. The result files of all runs are in `results/`.
@@ -112,7 +112,7 @@ The data are not in the repository. The result files of all runs are in `results
 * `src/tfstudy/`: preprocessing, features, encoders, splits, models, one-split runner, analysis.
 * `scripts/`: the Stage 1 runner and the download script.
 * `notebooks/`: the work, with the figures also saved in `figures/`. Besides the ones in "Reproducing": `preprocessing_check` and
-  `traditional_features` (exploring preprocessing and the features on the Quora tuning pairs), `other_datasets_look` and
-  `other_datasets_exploration` (first, label-free look at MRPC and PAWS, which led to the text rules and to not using the official splits).
+  `traditional_features` (exploring preprocessing and the features on the Quora tuning pairs), `mrpc_paws_look` and
+  `mrpc_paws_exploration` (first, label-free look at MRPC and PAWS, which led to the text rules and to not using the official splits).
 * `notes/`: the plan, the preprocessing rules, the feature list and the literature survey.
 * `run_log.md`: one line per run.

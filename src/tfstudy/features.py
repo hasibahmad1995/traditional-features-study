@@ -1,4 +1,4 @@
-"""The 28 hand-crafted features of a question pair (list and sources in notes/features_to_explore_first.md).
+"""The 28 hand-crafted features of a question pair (list and sources in notes/features_list.md).
 
 Two features need word counts (weighted_overlap, tfidf_cosine). The counts are learned by WordStats from the questions
 it is given, so give it training questions only; test pairs only go through make_features.

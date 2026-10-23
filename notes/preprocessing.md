@@ -37,7 +37,7 @@ and n't is removed, so "John 's" is treated like "John's". A quoted letter like 
 before and after (checked on all 8,545 and 42,766 different questions).
 
 ## Which feature reads which form
-Feature numbers are from `features_to_explore_first.md`.
+Feature numbers are from `features_list.md`.
 * raw: 1-3, 7
 * tokens: 4-6, 25-28
 * lemmas: 8-10, 15-17, 24, 29

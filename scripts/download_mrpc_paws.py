@@ -1,7 +1,7 @@
 """Downloads MRPC (GLUE) and PAWS-Wiki from the Hugging Face Hub and saves each as one table with a `part` column
 (the official train / validation / test part). The parts are not used for splitting; the splits are made by notebooks.
 
-    python scripts/download_other_datasets.py
+    python scripts/download_mrpc_paws.py
 """
 import argparse
 from pathlib import Path

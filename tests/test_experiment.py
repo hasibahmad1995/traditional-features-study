@@ -32,7 +32,7 @@ def toy(n=400):
     return pairs, forms, vectors
 
 
-def test_training_tables_ignore_the_test_pairs():
+def test_tables_no_test():
     """The training tables are the same whatever the test pairs are, and no labels are passed in."""
     pairs, forms, vectors = toy()
     train, test = pairs.iloc[:300][QUESTIONS], pairs.iloc[300:][QUESTIONS]
@@ -45,7 +45,7 @@ def test_training_tables_ignore_the_test_pairs():
         pd.testing.assert_frame_equal(a[name][0], c[name][0])
 
 
-def test_nine_tables_with_the_right_columns():
+def test_nine_tables():
     """Features alone (28), cosine alone (1) and cosine + features (29), for each encoder."""
     pairs, forms, vectors = toy()
     tables = make_tables(pairs.iloc[:300][QUESTIONS], pairs.iloc[300:][QUESTIONS], forms, vectors)
@@ -53,7 +53,7 @@ def test_nine_tables_with_the_right_columns():
     assert tables["sbert cosine"][0].shape[1] == 1 and tables["sbert cosine + features"][0].shape[1] == 29
 
 
-def test_run_split_saves_and_resumes(tmp_path):
+def test_resume(tmp_path):
     """One row per run is saved; running again skips what is done."""
     pairs, forms, vectors = toy()
     args = dict(split=0, pairs=pairs, forms=forms, vectors=vectors, train_rows=np.arange(300), test_rows=np.arange(300, 400),
@@ -65,7 +65,7 @@ def test_run_split_saves_and_resumes(tmp_path):
     assert len(pd.read_csv(tmp_path / "split_0.csv")) == 9
 
 
-def test_linked_pairs_on_both_sides_stop_the_run(tmp_path):
+def test_group_both_sides(tmp_path):
     """A group on both sides is an error."""
     pairs, forms, vectors = toy()
     pairs.loc[350, "group"] = 5

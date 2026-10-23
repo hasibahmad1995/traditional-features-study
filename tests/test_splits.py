@@ -14,20 +14,20 @@ def test_partition():
         assert len(train) + len(test) == len(LABELS)
 
 
-def test_no_group_on_both_sides():
+def test_no_group_shared():
     """Linked pairs never end up in train and test at once."""
     for train, test in make_splits(LABELS, GROUPS):
         assert not set(GROUPS[train]) & set(GROUPS[test])
 
 
-def test_sizes_and_label_share():
+def test_sizes_share():
     """About 20% of the rows are test, and the test part keeps the duplicate share of the whole set."""
     for train, test in make_splits(LABELS, GROUPS):
         assert abs(len(test) / len(LABELS) - 0.2) < 0.01
         assert abs(LABELS[test].mean() - LABELS.mean()) <= 0.005
 
 
-def test_splits_differ_and_repeat():
+def test_splits_repeat():
     """Different splits are different; the same seed gives the same splits."""
     a, b = make_splits(LABELS, GROUPS), make_splits(LABELS, GROUPS)
     assert not np.array_equal(a[0][1], a[1][1])

@@ -79,11 +79,11 @@ The same Stage 1, on two more datasets, to see if the result holds outside Quora
 ## Added after the results were seen
 These were not in the plan above. They were added after the scores were opened, so they are descriptions and not pre-planned tests.
 * The other direction: cosine + 28 hand-crafted features minus the 28 features alone, same test and same Holm correction, all
-  three datasets, from the saved runs. Result in `notebooks/other_datasets_results.ipynb`.
+  three datasets, from the saved runs. Result in `notebooks/mrpc_paws_results.ipynb`.
 * SBERT and Quora: how many of our evaluation pairs are in a Hub copy of Quora duplicate pairs in SBERT's training format
-  (`notebooks/sbert_quora_overlap.ipynb`). It is a similar file, not shown to be the exact rows SBERT used.
+  (`notebooks/sbert_overlap.ipynb`). It is a similar file, not shown to be the exact rows SBERT used.
 * PAWS: each hand-crafted feature and each cosine alone, and word overlap in the three datasets, on the training pairs of split 0
-  (`notebooks/paws_why_large_gain.ipynb`, `notebooks/datasets_compared.ipynb`).
+  (`notebooks/paws_alone.ipynb`, `notebooks/word_overlap.ipynb`).
 
 Not done: a threshold chosen inside training, a control with random columns instead of the features, a look at how similar the
 28 features are to each other, and Stage 2 (the whole encoder vector instead of one cosine).

@@ -8,13 +8,13 @@ ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
 MAIN = ["qqp_eval_30k", "mrpc_all", "paws_20k"]
 # the only notebooks and scripts allowed to open a main part
-MAY_OPEN_MAIN = {"look_at_the_data", "other_datasets_sampling", "other_datasets_exploration", "other_datasets_text_forms", "other_datasets_vectors", "other_datasets_splits", "other_datasets_results", "datasets_compared", "paws_why_large_gain", "sbert_quora_overlap", "text_forms", "encoders",
+MAY_OPEN_MAIN = {"look_at_the_data", "mrpc_paws_sampling", "mrpc_paws_exploration", "mrpc_paws_text_forms", "mrpc_paws_vectors", "mrpc_paws_splits", "mrpc_paws_results", "word_overlap", "paws_alone", "sbert_overlap", "text_forms", "encoders",
                  "splits", "stage1_results", "timing", "run_stage1"}
 # notebooks that look at the pairs without ever loading the label column
-LABEL_FREE = {"other_datasets_exploration", "other_datasets_text_forms", "other_datasets_vectors", "sbert_quora_overlap"}
+LABEL_FREE = {"mrpc_paws_exploration", "mrpc_paws_text_forms", "mrpc_paws_vectors", "sbert_overlap"}
 
 
-def test_quora_parts_share_nothing():
+def test_parts_disjoint():
     """The Quora main and tuning parts have no group and no sentence in common."""
     if not (PROC / "qqp_eval_30k.parquet").exists():
         pytest.skip("data not here")
@@ -24,7 +24,7 @@ def test_quora_parts_share_nothing():
     assert not texts(a) & texts(b)
 
 
-def test_only_listed_files_open_a_main_part():
+def test_main_part_files():
     """A notebook or script that is not on the list may not mention a main-part file."""
     bad = []
     for path in list((ROOT / "notebooks").glob("*.ipynb")) + list((ROOT / "scripts").glob("*.py")):
@@ -35,7 +35,7 @@ def test_only_listed_files_open_a_main_part():
     assert not bad, bad
 
 
-def test_label_free_notebooks_never_name_the_label():
+def test_label_free():
     """The label column's name does not appear anywhere in a label-free notebook (code, notes or output)."""
     for name in LABEL_FREE:
         path = ROOT / "notebooks" / f"{name}.ipynb"
