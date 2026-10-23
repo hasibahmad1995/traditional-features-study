@@ -1,0 +1,390 @@
+23:59:29 split 0 starts: 16054 train pairs, 3946 test pairs
+23:59:29 split 1 starts: 16086 train pairs, 3914 test pairs
+23:59:29 split 2 starts: 15976 train pairs, 4024 test pairs
+23:59:29 split 3 starts: 15990 train pairs, 4010 test pairs
+00:14:37 split 3: features / Random Forest: inner F1 0.7818, 903s
+00:14:43 split 2: features / Random Forest: inner F1 0.7820, 910s
+00:14:54 split 1: features / Random Forest: inner F1 0.7799, 920s
+00:15:22 split 0: features / Random Forest: inner F1 0.7781, 949s
+00:16:01 split 2: features / XGBoost: inner F1 0.7924, 78s
+00:16:25 split 3: features / XGBoost: inner F1 0.7896, 108s
+00:17:16 split 0: features / XGBoost: inner F1 0.7823, 114s
+00:17:31 split 1: features / XGBoost: inner F1 0.7890, 157s
+00:17:35 split 2: features / LightGBM: inner F1 0.7918, 94s
+00:17:45 split 3: features / LightGBM: inner F1 0.7899, 81s
+00:19:10 split 0: features / LightGBM: inner F1 0.7840, 114s
+00:19:36 split 1: features / LightGBM: inner F1 0.7904, 124s
+00:22:42 split 2: features / CatBoost: inner F1 0.7912, 306s
+00:23:20 split 0: features / CatBoost: inner F1 0.7827, 250s
+00:24:58 split 3: features / CatBoost: inner F1 0.7890, 433s
+00:25:43 split 1: features / CatBoost: inner F1 0.7891, 367s
+00:25:50 split 0: sbert cosine / Random Forest: inner F1 0.4758, 150s
+00:25:54 split 2: sbert cosine / Random Forest: inner F1 0.4762, 192s
+00:26:32 split 0: sbert cosine / XGBoost: inner F1 0.4675, 42s
+00:26:41 split 2: sbert cosine / XGBoost: inner F1 0.4728, 47s
+00:27:16 split 2: sbert cosine / LightGBM: inner F1 0.4699, 35s
+00:27:20 split 0: sbert cosine / LightGBM: inner F1 0.4618, 48s
+00:27:48 split 3: sbert cosine / Random Forest: inner F1 0.4799, 170s
+00:28:27 split 3: sbert cosine / XGBoost: inner F1 0.4712, 39s
+00:28:40 split 2: sbert cosine / CatBoost: inner F1 0.4603, 84s
+00:28:50 split 1: sbert cosine / Random Forest: inner F1 0.4684, 187s
+00:29:25 split 1: sbert cosine / XGBoost: inner F1 0.4701, 35s
+00:29:43 split 3: sbert cosine / LightGBM: inner F1 0.4734, 76s
+00:29:47 split 0: sbert cosine / CatBoost: inner F1 0.4575, 147s
+00:30:24 split 1: sbert cosine / LightGBM: inner F1 0.4641, 59s
+00:32:43 split 3: sbert cosine / CatBoost: inner F1 0.4635, 180s
+00:33:53 split 1: sbert cosine / CatBoost: inner F1 0.4663, 209s
+00:39:49 split 2: sbert cosine + features / Random Forest: inner F1 0.7800, 669s
+00:41:06 split 2: sbert cosine + features / XGBoost: inner F1 0.7952, 77s
+00:42:37 split 2: sbert cosine + features / LightGBM: inner F1 0.7956, 91s
+00:46:54 split 0: sbert cosine + features / Random Forest: inner F1 0.7764, 1028s
+00:48:00 split 1: sbert cosine + features / Random Forest: inner F1 0.7808, 846s
+00:48:26 split 3: sbert cosine + features / Random Forest: inner F1 0.7828, 943s
+00:48:59 split 2: sbert cosine + features / CatBoost: inner F1 0.7944, 382s
+00:49:11 split 0: sbert cosine + features / XGBoost: inner F1 0.7870, 137s
+00:50:07 split 3: sbert cosine + features / XGBoost: inner F1 0.7931, 102s
+00:50:13 split 1: sbert cosine + features / XGBoost: inner F1 0.7937, 133s
+00:51:13 split 0: sbert cosine + features / LightGBM: inner F1 0.7868, 122s
+00:51:50 split 3: sbert cosine + features / LightGBM: inner F1 0.7923, 102s
+00:51:53 split 1: sbert cosine + features / LightGBM: inner F1 0.7943, 101s
+00:52:24 split 2: raw_minilm cosine / Random Forest: inner F1 0.4282, 205s
+00:53:03 split 2: raw_minilm cosine / XGBoost: inner F1 0.3685, 39s
+00:53:57 split 2: raw_minilm cosine / LightGBM: inner F1 0.3603, 54s
+00:56:50 split 2: raw_minilm cosine / CatBoost: inner F1 0.3562, 173s
+00:57:46 split 3: sbert cosine + features / CatBoost: inner F1 0.7917, 356s
+00:58:12 split 0: sbert cosine + features / CatBoost: inner F1 0.7878, 420s
+00:59:09 split 1: sbert cosine + features / CatBoost: inner F1 0.7936, 435s
+01:00:56 split 3: raw_minilm cosine / Random Forest: inner F1 0.4053, 190s
+01:01:34 split 3: raw_minilm cosine / XGBoost: inner F1 0.3725, 38s
+01:01:35 split 0: raw_minilm cosine / Random Forest: inner F1 0.4301, 203s
+01:02:15 split 0: raw_minilm cosine / XGBoost: inner F1 0.3691, 40s
+01:02:17 split 1: raw_minilm cosine / Random Forest: inner F1 0.4303, 188s
+01:02:19 split 3: raw_minilm cosine / LightGBM: inner F1 0.3674, 45s
+01:02:57 split 1: raw_minilm cosine / XGBoost: inner F1 0.3807, 40s
+01:03:06 split 0: raw_minilm cosine / LightGBM: inner F1 0.3691, 51s
+01:03:57 split 1: raw_minilm cosine / LightGBM: inner F1 0.3612, 60s
+01:04:44 split 0: raw_minilm cosine / CatBoost: inner F1 0.3579, 99s
+01:05:08 split 3: raw_minilm cosine / CatBoost: inner F1 0.3616, 169s
+01:07:26 split 1: raw_minilm cosine / CatBoost: inner F1 0.3653, 209s
+01:07:34 split 2: raw_minilm cosine + features / Random Forest: inner F1 0.7767, 644s
+01:09:23 split 2: raw_minilm cosine + features / XGBoost: inner F1 0.7910, 109s
+01:11:15 split 2: raw_minilm cosine + features / LightGBM: inner F1 0.7925, 112s
+01:17:02 split 2: raw_minilm cosine + features / CatBoost: inner F1 0.7928, 348s
+01:18:51 split 0: raw_minilm cosine + features / Random Forest: inner F1 0.7741, 847s
+01:19:49 split 2: glove-100 cosine / Random Forest: inner F1 0.2319, 166s
+01:20:18 split 2: glove-100 cosine / XGBoost: inner F1 0.1851, 29s
+01:20:31 split 0: raw_minilm cosine + features / XGBoost: inner F1 0.7820, 100s
+01:21:16 split 2: glove-100 cosine / LightGBM: inner F1 0.2150, 58s
+01:21:53 split 0: raw_minilm cosine + features / LightGBM: inner F1 0.7826, 81s
+01:22:15 split 3: raw_minilm cosine + features / Random Forest: inner F1 0.7808, 1026s
+01:23:43 split 1: raw_minilm cosine + features / Random Forest: inner F1 0.7781, 977s
+01:24:01 split 3: raw_minilm cosine + features / XGBoost: inner F1 0.7897, 106s
+01:24:28 split 2: glove-100 cosine / CatBoost: inner F1 0.1761, 192s
+01:25:36 split 3: raw_minilm cosine + features / LightGBM: inner F1 0.7907, 95s
+01:25:52 split 1: raw_minilm cosine + features / XGBoost: inner F1 0.7906, 129s
+01:27:40 split 1: raw_minilm cosine + features / LightGBM: inner F1 0.7888, 108s
+01:28:50 split 0: raw_minilm cosine + features / CatBoost: inner F1 0.7851, 417s
+01:30:58 split 0: glove-100 cosine / Random Forest: inner F1 0.2448, 128s
+01:31:39 split 0: glove-100 cosine / XGBoost: inner F1 0.2129, 41s
+01:32:20 split 0: glove-100 cosine / LightGBM: inner F1 0.2412, 41s
+01:33:10 split 3: raw_minilm cosine + features / CatBoost: inner F1 0.7898, 454s
+01:35:10 split 3: glove-100 cosine / Random Forest: inner F1 0.2407, 121s
+01:35:20 split 1: raw_minilm cosine + features / CatBoost: inner F1 0.7887, 460s
+01:35:39 split 3: glove-100 cosine / XGBoost: inner F1 0.1991, 29s
+01:35:43 split 0: glove-100 cosine / CatBoost: inner F1 0.1992, 203s
+01:36:33 split 3: glove-100 cosine / LightGBM: inner F1 0.2423, 54s
+01:37:16 split 1: glove-100 cosine / Random Forest: inner F1 0.2407, 116s
+01:37:45 split 1: glove-100 cosine / XGBoost: inner F1 0.1895, 29s
+01:38:29 split 1: glove-100 cosine / LightGBM: inner F1 0.2309, 44s
+01:39:33 split 2: glove-100 cosine + features / Random Forest: inner F1 0.7831, 905s
+01:39:38 split 3: glove-100 cosine / CatBoost: inner F1 0.1830, 185s
+01:40:38 split 2: glove-100 cosine + features / XGBoost: inner F1 0.7890, 65s
+01:42:06 split 2: glove-100 cosine + features / LightGBM: inner F1 0.7914, 88s
+01:42:14 split 1: glove-100 cosine / CatBoost: inner F1 0.1737, 225s
+01:47:40 split 2: glove-100 cosine + features / CatBoost: inner F1 0.7901, 334s
+01:49:06 split 3: glove-100 cosine + features / Random Forest: inner F1 0.7809, 568s
+01:50:36 split 2: glove-300 cosine / Random Forest: inner F1 0.2492, 176s
+01:50:48 split 3: glove-100 cosine + features / XGBoost: inner F1 0.7897, 103s
+01:51:18 split 2: glove-300 cosine / XGBoost: inner F1 0.2060, 42s
+01:51:49 split 2: glove-300 cosine / LightGBM: inner F1 0.2531, 31s
+01:52:39 split 3: glove-100 cosine + features / LightGBM: inner F1 0.7900, 111s
+01:52:40 split 0: glove-100 cosine + features / Random Forest: inner F1 0.7779, 1017s
+01:54:52 split 2: glove-300 cosine / CatBoost: inner F1 0.1693, 183s
+01:55:13 split 0: glove-100 cosine + features / XGBoost: inner F1 0.7832, 153s
+01:57:24 split 0: glove-100 cosine + features / LightGBM: inner F1 0.7851, 131s
+01:59:04 split 1: glove-100 cosine + features / Random Forest: inner F1 0.7805, 1010s
+02:00:54 split 1: glove-100 cosine + features / XGBoost: inner F1 0.7896, 110s
+02:01:01 split 3: glove-100 cosine + features / CatBoost: inner F1 0.7877, 502s
+02:03:04 split 1: glove-100 cosine + features / LightGBM: inner F1 0.7910, 129s
+02:03:30 split 3: glove-300 cosine / Random Forest: inner F1 0.2478, 149s
+02:04:08 split 3: glove-300 cosine / XGBoost: inner F1 0.2226, 38s
+02:05:13 split 0: glove-100 cosine + features / CatBoost: inner F1 0.7844, 469s
+02:05:19 split 3: glove-300 cosine / LightGBM: inner F1 0.2372, 70s
+02:07:33 split 0: glove-300 cosine / Random Forest: inner F1 0.2541, 140s
+02:08:07 split 0: glove-300 cosine / XGBoost: inner F1 0.2205, 34s
+02:08:20 split 3: glove-300 cosine / CatBoost: inner F1 0.2052, 181s
+02:08:56 split 0: glove-300 cosine / LightGBM: inner F1 0.2404, 50s
+02:08:58 split 2: glove-300 cosine + features / Random Forest: inner F1 0.7814, 845s
+02:11:06 split 2: glove-300 cosine + features / XGBoost: inner F1 0.7922, 128s
+02:11:46 split 1: glove-100 cosine + features / CatBoost: inner F1 0.7911, 522s
+02:13:03 split 2: glove-300 cosine + features / LightGBM: inner F1 0.7926, 117s
+02:13:12 split 0: glove-300 cosine / CatBoost: inner F1 0.2003, 255s
+02:13:48 split 1: glove-300 cosine / Random Forest: inner F1 0.2633, 122s
+02:14:31 split 1: glove-300 cosine / XGBoost: inner F1 0.2275, 43s
+02:15:18 split 1: glove-300 cosine / LightGBM: inner F1 0.2422, 47s
+02:19:02 split 1: glove-300 cosine / CatBoost: inner F1 0.1991, 224s
+02:19:43 split 2: glove-300 cosine + features / CatBoost: inner F1 0.7886, 400s
+02:19:43 split 2 done
+02:19:43 split 4 starts: 15907 train pairs, 4093 test pairs
+02:24:48 split 3: glove-300 cosine + features / Random Forest: inner F1 0.7803, 988s
+02:26:17 split 3: glove-300 cosine + features / XGBoost: inner F1 0.7909, 90s
+02:27:56 split 3: glove-300 cosine + features / LightGBM: inner F1 0.7915, 99s
+02:30:28 split 0: glove-300 cosine + features / Random Forest: inner F1 0.7765, 1036s
+02:32:44 split 4: features / Random Forest: inner F1 0.7822, 771s
+02:32:50 split 1: glove-300 cosine + features / Random Forest: inner F1 0.7792, 828s
+02:33:09 split 0: glove-300 cosine + features / XGBoost: inner F1 0.7829, 161s
+02:34:18 split 4: features / XGBoost: inner F1 0.7919, 94s
+02:35:16 split 0: glove-300 cosine + features / LightGBM: inner F1 0.7848, 127s
+02:35:21 split 3: glove-300 cosine + features / CatBoost: inner F1 0.7877, 445s
+02:35:21 split 3 done
+02:35:21 split 5 starts: 15871 train pairs, 4129 test pairs
+02:35:24 split 1: glove-300 cosine + features / XGBoost: inner F1 0.7891, 154s
+02:35:46 split 4: features / LightGBM: inner F1 0.7923, 88s
+02:37:29 split 1: glove-300 cosine + features / LightGBM: inner F1 0.7889, 124s
+02:40:56 split 4: features / CatBoost: inner F1 0.7916, 310s
+02:42:13 split 0: glove-300 cosine + features / CatBoost: inner F1 0.7842, 417s
+02:42:13 split 0 done
+finished split 0, 163 min since the start
+02:42:13 split 6 starts: 16037 train pairs, 3963 test pairs
+02:43:47 split 4: sbert cosine / Random Forest: inner F1 0.4722, 171s
+02:44:29 split 4: sbert cosine / XGBoost: inner F1 0.4714, 42s
+02:45:20 split 4: sbert cosine / LightGBM: inner F1 0.4707, 51s
+02:45:42 split 1: glove-300 cosine + features / CatBoost: inner F1 0.7899, 494s
+02:45:42 split 1 done
+finished split 1, 166 min since the start
+finished split 2, 166 min since the start
+finished split 3, 166 min since the start
+02:45:43 split 7 starts: 15985 train pairs, 4015 test pairs
+02:46:42 split 5: features / Random Forest: inner F1 0.7824, 673s
+02:48:08 split 4: sbert cosine / CatBoost: inner F1 0.4667, 169s
+02:48:26 split 5: features / XGBoost: inner F1 0.7920, 104s
+02:50:23 split 5: features / LightGBM: inner F1 0.7942, 116s
+02:54:25 split 7: features / Random Forest: inner F1 0.7817, 513s
+02:54:35 split 5: features / CatBoost: inner F1 0.7923, 253s
+02:55:32 split 7: features / XGBoost: inner F1 0.7898, 67s
+02:56:53 split 7: features / LightGBM: inner F1 0.7889, 81s
+02:56:55 split 5: sbert cosine / Random Forest: inner F1 0.4751, 140s
+02:57:32 split 5: sbert cosine / XGBoost: inner F1 0.4713, 37s
+02:57:56 split 6: features / Random Forest: inner F1 0.7778, 935s
+02:58:33 split 5: sbert cosine / LightGBM: inner F1 0.4812, 61s
+03:00:07 split 6: features / XGBoost: inner F1 0.7854, 130s
+03:01:29 split 5: sbert cosine / CatBoost: inner F1 0.4752, 176s
+03:01:55 split 4: sbert cosine + features / Random Forest: inner F1 0.7833, 826s
+03:02:14 split 6: features / LightGBM: inner F1 0.7873, 127s
+03:03:33 split 4: sbert cosine + features / XGBoost: inner F1 0.7955, 98s
+03:04:11 split 7: features / CatBoost: inner F1 0.7895, 438s
+03:04:40 split 4: sbert cosine + features / LightGBM: inner F1 0.7951, 68s
+03:07:14 split 7: sbert cosine / Random Forest: inner F1 0.4632, 183s
+03:07:42 split 6: features / CatBoost: inner F1 0.7889, 328s
+03:07:59 split 7: sbert cosine / XGBoost: inner F1 0.4642, 45s
+03:08:43 split 7: sbert cosine / LightGBM: inner F1 0.4664, 45s
+03:10:46 split 6: sbert cosine / Random Forest: inner F1 0.4652, 184s
+03:11:12 split 7: sbert cosine / CatBoost: inner F1 0.4631, 149s
+03:11:22 split 6: sbert cosine / XGBoost: inner F1 0.4636, 36s
+03:11:46 split 4: sbert cosine + features / CatBoost: inner F1 0.7963, 426s
+03:12:11 split 6: sbert cosine / LightGBM: inner F1 0.4627, 49s
+03:14:51 split 5: sbert cosine + features / Random Forest: inner F1 0.7865, 802s
+03:15:25 split 4: raw_minilm cosine / Random Forest: inner F1 0.4332, 219s
+03:15:56 split 6: sbert cosine / CatBoost: inner F1 0.4642, 225s
+03:16:04 split 4: raw_minilm cosine / XGBoost: inner F1 0.3684, 40s
+03:16:34 split 5: sbert cosine + features / XGBoost: inner F1 0.8010, 103s
+03:16:59 split 4: raw_minilm cosine / LightGBM: inner F1 0.3793, 55s
+03:18:42 split 5: sbert cosine + features / LightGBM: inner F1 0.7997, 129s
+03:20:33 split 4: raw_minilm cosine / CatBoost: inner F1 0.3535, 214s
+03:23:32 split 5: sbert cosine + features / CatBoost: inner F1 0.7997, 290s
+03:27:38 split 5: raw_minilm cosine / Random Forest: inner F1 0.4178, 245s
+03:27:42 split 7: sbert cosine + features / Random Forest: inner F1 0.7816, 990s
+03:28:21 split 5: raw_minilm cosine / XGBoost: inner F1 0.3861, 43s
+03:28:46 split 7: sbert cosine + features / XGBoost: inner F1 0.7918, 64s
+03:29:34 split 5: raw_minilm cosine / LightGBM: inner F1 0.3761, 73s
+03:29:52 split 7: sbert cosine + features / LightGBM: inner F1 0.7913, 66s
+03:31:29 split 5: raw_minilm cosine / CatBoost: inner F1 0.3623, 115s
+03:32:12 split 6: sbert cosine + features / Random Forest: inner F1 0.7796, 976s
+03:34:11 split 6: sbert cosine + features / XGBoost: inner F1 0.7909, 119s
+03:35:56 split 4: raw_minilm cosine + features / Random Forest: inner F1 0.7804, 923s
+03:36:09 split 6: sbert cosine + features / LightGBM: inner F1 0.7920, 119s
+03:37:21 split 4: raw_minilm cosine + features / XGBoost: inner F1 0.7901, 86s
+03:38:13 split 7: sbert cosine + features / CatBoost: inner F1 0.7935, 500s
+03:39:03 split 4: raw_minilm cosine + features / LightGBM: inner F1 0.7926, 102s
+03:40:51 split 7: raw_minilm cosine / Random Forest: inner F1 0.4250, 158s
+03:41:41 split 7: raw_minilm cosine / XGBoost: inner F1 0.3604, 50s
+03:42:11 split 6: sbert cosine + features / CatBoost: inner F1 0.7904, 362s
+03:42:28 split 7: raw_minilm cosine / LightGBM: inner F1 0.3621, 47s
+03:44:39 split 4: raw_minilm cosine + features / CatBoost: inner F1 0.7918, 335s
+03:44:51 split 7: raw_minilm cosine / CatBoost: inner F1 0.3512, 142s
+03:45:43 split 6: raw_minilm cosine / Random Forest: inner F1 0.4298, 211s
+03:46:37 split 5: raw_minilm cosine + features / Random Forest: inner F1 0.7819, 908s
+03:46:39 split 6: raw_minilm cosine / XGBoost: inner F1 0.3610, 57s
+03:46:41 split 4: glove-100 cosine / Random Forest: inner F1 0.2508, 123s
+03:47:23 split 4: glove-100 cosine / XGBoost: inner F1 0.1961, 41s
+03:47:33 split 6: raw_minilm cosine / LightGBM: inner F1 0.3560, 53s
+03:48:10 split 4: glove-100 cosine / LightGBM: inner F1 0.2232, 47s
+03:48:12 split 5: raw_minilm cosine + features / XGBoost: inner F1 0.7915, 95s
+03:49:54 split 5: raw_minilm cosine + features / LightGBM: inner F1 0.7935, 102s
+03:51:08 split 4: glove-100 cosine / CatBoost: inner F1 0.1576, 178s
+03:51:11 split 6: raw_minilm cosine / CatBoost: inner F1 0.3416, 218s
+03:54:22 split 5: raw_minilm cosine + features / CatBoost: inner F1 0.7925, 268s
+03:57:05 split 5: glove-100 cosine / Random Forest: inner F1 0.2359, 163s
+03:57:39 split 5: glove-100 cosine / XGBoost: inner F1 0.1819, 34s
+03:58:18 split 7: raw_minilm cosine + features / Random Forest: inner F1 0.7801, 807s
+03:58:37 split 5: glove-100 cosine / LightGBM: inner F1 0.2246, 58s
+03:59:38 split 7: raw_minilm cosine + features / XGBoost: inner F1 0.7880, 80s
+04:01:03 split 7: raw_minilm cosine + features / LightGBM: inner F1 0.7877, 85s
+04:01:19 split 5: glove-100 cosine / CatBoost: inner F1 0.1587, 161s
+04:03:26 split 4: glove-100 cosine + features / Random Forest: inner F1 0.7817, 739s
+04:05:13 split 4: glove-100 cosine + features / XGBoost: inner F1 0.7916, 107s
+04:06:36 split 4: glove-100 cosine + features / LightGBM: inner F1 0.7919, 83s
+04:07:24 split 7: raw_minilm cosine + features / CatBoost: inner F1 0.7887, 381s
+04:08:01 split 6: raw_minilm cosine + features / Random Forest: inner F1 0.7770, 1011s
+04:09:36 split 7: glove-100 cosine / Random Forest: inner F1 0.2413, 132s
+04:09:47 split 6: raw_minilm cosine + features / XGBoost: inner F1 0.7863, 106s
+04:10:16 split 7: glove-100 cosine / XGBoost: inner F1 0.2094, 40s
+04:10:57 split 7: glove-100 cosine / LightGBM: inner F1 0.2415, 40s
+04:11:37 split 5: glove-100 cosine + features / Random Forest: inner F1 0.7825, 618s
+04:11:40 split 6: raw_minilm cosine + features / LightGBM: inner F1 0.7893, 113s
+04:12:57 split 4: glove-100 cosine + features / CatBoost: inner F1 0.7930, 381s
+04:13:16 split 5: glove-100 cosine + features / XGBoost: inner F1 0.7925, 100s
+04:13:35 split 7: glove-100 cosine / CatBoost: inner F1 0.2016, 159s
+04:14:50 split 5: glove-100 cosine + features / LightGBM: inner F1 0.7931, 94s
+04:14:56 split 4: glove-300 cosine / Random Forest: inner F1 0.2600, 119s
+04:15:29 split 4: glove-300 cosine / XGBoost: inner F1 0.2304, 33s
+04:16:23 split 4: glove-300 cosine / LightGBM: inner F1 0.2444, 54s
+04:18:10 split 6: raw_minilm cosine + features / CatBoost: inner F1 0.7889, 390s
+04:20:18 split 4: glove-300 cosine / CatBoost: inner F1 0.1993, 234s
+04:20:19 split 5: glove-100 cosine + features / CatBoost: inner F1 0.7933, 329s
+04:20:49 split 6: glove-100 cosine / Random Forest: inner F1 0.2403, 159s
+04:21:30 split 6: glove-100 cosine / XGBoost: inner F1 0.1859, 42s
+04:22:20 split 6: glove-100 cosine / LightGBM: inner F1 0.2260, 49s
+04:23:06 split 7: glove-100 cosine + features / Random Forest: inner F1 0.7815, 571s
+04:23:27 split 5: glove-300 cosine / Random Forest: inner F1 0.2510, 188s
+04:24:01 split 5: glove-300 cosine / XGBoost: inner F1 0.2159, 33s
+04:24:15 split 7: glove-100 cosine + features / XGBoost: inner F1 0.7895, 69s
+04:24:37 split 5: glove-300 cosine / LightGBM: inner F1 0.2451, 36s
+04:25:14 split 7: glove-100 cosine + features / LightGBM: inner F1 0.7899, 59s
+04:26:12 split 6: glove-100 cosine / CatBoost: inner F1 0.1905, 232s
+04:27:05 split 5: glove-300 cosine / CatBoost: inner F1 0.1766, 148s
+04:32:04 split 7: glove-100 cosine + features / CatBoost: inner F1 0.7866, 410s
+04:34:18 split 7: glove-300 cosine / Random Forest: inner F1 0.2669, 134s
+04:34:37 split 4: glove-300 cosine + features / Random Forest: inner F1 0.7827, 859s
+04:35:02 split 7: glove-300 cosine / XGBoost: inner F1 0.2085, 44s
+04:35:55 split 7: glove-300 cosine / LightGBM: inner F1 0.2447, 52s
+04:36:08 split 4: glove-300 cosine + features / XGBoost: inner F1 0.7929, 90s
+04:37:32 split 4: glove-300 cosine + features / LightGBM: inner F1 0.7927, 85s
+04:38:42 split 7: glove-300 cosine / CatBoost: inner F1 0.1911, 167s
+04:41:26 split 5: glove-300 cosine + features / Random Forest: inner F1 0.7821, 861s
+04:41:37 split 6: glove-100 cosine + features / Random Forest: inner F1 0.7766, 925s
+04:43:22 split 5: glove-300 cosine + features / XGBoost: inner F1 0.7927, 117s
+04:43:55 split 4: glove-300 cosine + features / CatBoost: inner F1 0.7895, 382s
+04:43:55 split 4 done
+finished split 4, 284 min since the start
+04:43:55 split 8 starts: 16101 train pairs, 3899 test pairs
+04:43:56 split 6: glove-100 cosine + features / XGBoost: inner F1 0.7854, 139s
+04:44:55 split 5: glove-300 cosine + features / LightGBM: inner F1 0.7927, 93s
+04:45:46 split 6: glove-100 cosine + features / LightGBM: inner F1 0.7866, 109s
+04:49:14 split 5: glove-300 cosine + features / CatBoost: inner F1 0.7928, 259s
+04:49:14 split 5 done
+finished split 5, 290 min since the start
+04:49:14 split 9 starts: 16027 train pairs, 3973 test pairs
+04:49:52 split 7: glove-300 cosine + features / Random Forest: inner F1 0.7822, 669s
+04:50:14 split 6: glove-100 cosine + features / CatBoost: inner F1 0.7845, 268s
+04:50:51 split 7: glove-300 cosine + features / XGBoost: inner F1 0.7874, 60s
+04:51:55 split 7: glove-300 cosine + features / LightGBM: inner F1 0.7888, 63s
+04:52:55 split 6: glove-300 cosine / Random Forest: inner F1 0.2618, 161s
+04:53:40 split 6: glove-300 cosine / XGBoost: inner F1 0.2062, 45s
+04:54:38 split 6: glove-300 cosine / LightGBM: inner F1 0.2479, 58s
+04:57:32 split 7: glove-300 cosine + features / CatBoost: inner F1 0.7889, 337s
+04:57:32 split 7 done
+04:57:53 split 6: glove-300 cosine / CatBoost: inner F1 0.1896, 196s
+04:58:43 split 8: features / Random Forest: inner F1 0.7822, 879s
+04:59:47 split 8: features / XGBoost: inner F1 0.7930, 64s
+05:01:02 split 8: features / LightGBM: inner F1 0.7931, 75s
+05:03:41 split 9: features / Random Forest: inner F1 0.7809, 857s
+05:04:46 split 9: features / XGBoost: inner F1 0.7902, 65s
+05:06:23 split 9: features / LightGBM: inner F1 0.7903, 97s
+05:07:45 split 8: features / CatBoost: inner F1 0.7949, 403s
+05:10:00 split 8: sbert cosine / Random Forest: inner F1 0.4740, 135s
+05:10:39 split 8: sbert cosine / XGBoost: inner F1 0.4774, 39s
+05:11:23 split 8: sbert cosine / LightGBM: inner F1 0.4740, 44s
+05:12:21 split 6: glove-300 cosine + features / Random Forest: inner F1 0.7777, 867s
+05:12:33 split 9: features / CatBoost: inner F1 0.7914, 370s
+05:14:13 split 6: glove-300 cosine + features / XGBoost: inner F1 0.7852, 112s
+05:14:50 split 9: sbert cosine / Random Forest: inner F1 0.4644, 137s
+05:15:05 split 8: sbert cosine / CatBoost: inner F1 0.4710, 222s
+05:15:30 split 9: sbert cosine / XGBoost: inner F1 0.4586, 40s
+05:15:44 split 6: glove-300 cosine + features / LightGBM: inner F1 0.7883, 92s
+05:16:29 split 9: sbert cosine / LightGBM: inner F1 0.4613, 59s
+05:19:24 split 9: sbert cosine / CatBoost: inner F1 0.4524, 175s
+05:21:45 split 6: glove-300 cosine + features / CatBoost: inner F1 0.7862, 361s
+05:21:45 split 6 done
+finished split 6, 322 min since the start
+finished split 7, 322 min since the start
+05:27:46 split 8: sbert cosine + features / Random Forest: inner F1 0.7840, 762s
+05:28:26 split 8: sbert cosine + features / XGBoost: inner F1 0.7977, 40s
+05:29:18 split 8: sbert cosine + features / LightGBM: inner F1 0.7958, 52s
+05:31:45 split 9: sbert cosine + features / Random Forest: inner F1 0.7822, 740s
+05:32:54 split 9: sbert cosine + features / XGBoost: inner F1 0.7952, 70s
+05:33:54 split 9: sbert cosine + features / LightGBM: inner F1 0.7952, 60s
+05:33:55 split 8: sbert cosine + features / CatBoost: inner F1 0.7982, 277s
+05:35:36 split 8: raw_minilm cosine / Random Forest: inner F1 0.4262, 101s
+05:35:57 split 8: raw_minilm cosine / XGBoost: inner F1 0.3829, 21s
+05:36:43 split 8: raw_minilm cosine / LightGBM: inner F1 0.3764, 46s
+05:39:15 split 8: raw_minilm cosine / CatBoost: inner F1 0.3738, 153s
+05:39:40 split 9: sbert cosine + features / CatBoost: inner F1 0.7948, 346s
+05:41:20 split 9: raw_minilm cosine / Random Forest: inner F1 0.4149, 100s
+05:41:55 split 9: raw_minilm cosine / XGBoost: inner F1 0.3630, 35s
+05:42:46 split 9: raw_minilm cosine / LightGBM: inner F1 0.3714, 52s
+05:45:25 split 9: raw_minilm cosine / CatBoost: inner F1 0.3482, 159s
+05:51:21 split 8: raw_minilm cosine + features / Random Forest: inner F1 0.7821, 726s
+05:52:05 split 8: raw_minilm cosine + features / XGBoost: inner F1 0.7943, 44s
+05:53:35 split 8: raw_minilm cosine + features / LightGBM: inner F1 0.7927, 90s
+05:56:05 split 9: raw_minilm cosine + features / Random Forest: inner F1 0.7804, 640s
+05:57:20 split 9: raw_minilm cosine + features / XGBoost: inner F1 0.7899, 75s
+05:58:34 split 9: raw_minilm cosine + features / LightGBM: inner F1 0.7891, 74s
+05:58:57 split 8: raw_minilm cosine + features / CatBoost: inner F1 0.7962, 321s
+06:01:00 split 8: glove-100 cosine / Random Forest: inner F1 0.2337, 123s
+06:01:18 split 8: glove-100 cosine / XGBoost: inner F1 0.1968, 18s
+06:01:47 split 8: glove-100 cosine / LightGBM: inner F1 0.2242, 29s
+06:02:54 split 9: raw_minilm cosine + features / CatBoost: inner F1 0.7907, 260s
+06:04:18 split 9: glove-100 cosine / Random Forest: inner F1 0.2312, 84s
+06:04:39 split 9: glove-100 cosine / XGBoost: inner F1 0.1895, 21s
+06:04:50 split 8: glove-100 cosine / CatBoost: inner F1 0.1706, 183s
+06:05:24 split 9: glove-100 cosine / LightGBM: inner F1 0.2220, 45s
+06:08:50 split 9: glove-100 cosine / CatBoost: inner F1 0.1802, 206s
+06:17:35 split 8: glove-100 cosine + features / Random Forest: inner F1 0.7824, 764s
+06:18:23 split 8: glove-100 cosine + features / XGBoost: inner F1 0.7926, 49s
+06:19:15 split 8: glove-100 cosine + features / LightGBM: inner F1 0.7920, 52s
+06:19:44 split 9: glove-100 cosine + features / Random Forest: inner F1 0.7812, 654s
+06:20:55 split 9: glove-100 cosine + features / XGBoost: inner F1 0.7910, 71s
+06:21:52 split 9: glove-100 cosine + features / LightGBM: inner F1 0.7909, 57s
+06:24:50 split 8: glove-100 cosine + features / CatBoost: inner F1 0.7958, 335s
+06:26:36 split 8: glove-300 cosine / Random Forest: inner F1 0.2514, 106s
+06:26:54 split 8: glove-300 cosine / XGBoost: inner F1 0.2042, 18s
+06:27:22 split 8: glove-300 cosine / LightGBM: inner F1 0.2334, 27s
+06:28:02 split 9: glove-100 cosine + features / CatBoost: inner F1 0.7919, 370s
+06:29:40 split 9: glove-300 cosine / Random Forest: inner F1 0.2498, 98s
+06:29:46 split 8: glove-300 cosine / CatBoost: inner F1 0.1752, 145s
+06:30:08 split 9: glove-300 cosine / XGBoost: inner F1 0.2128, 28s
+06:30:53 split 9: glove-300 cosine / LightGBM: inner F1 0.2433, 45s
+06:33:28 split 9: glove-300 cosine / CatBoost: inner F1 0.1971, 155s
+06:40:37 split 8: glove-300 cosine + features / Random Forest: inner F1 0.7827, 651s
+06:41:41 split 8: glove-300 cosine + features / XGBoost: inner F1 0.7922, 64s
+06:42:47 split 8: glove-300 cosine + features / LightGBM: inner F1 0.7931, 66s
+06:43:25 split 9: glove-300 cosine + features / Random Forest: inner F1 0.7816, 597s
+06:44:18 split 9: glove-300 cosine + features / XGBoost: inner F1 0.7902, 53s
+06:45:26 split 9: glove-300 cosine + features / LightGBM: inner F1 0.7911, 68s
+06:49:05 split 8: glove-300 cosine + features / CatBoost: inner F1 0.7932, 378s
+06:49:05 split 8 done
+finished split 8, 410 min since the start
+06:50:31 split 9: glove-300 cosine + features / CatBoost: inner F1 0.7904, 304s
+06:50:31 split 9 done
+finished split 9, 411 min since the start
