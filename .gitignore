@@ -9,3 +9,6 @@ data/*
 *.npz
 *.egg-info/
 results/practice/
+
+# kept on this machine, not for upload
+notebooks/timing.ipynb
