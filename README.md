@@ -111,6 +111,8 @@ The data are not in the repository. The result files of all runs are in `results
 
 * `src/tfstudy/`: preprocessing, features, encoders, splits, models, one-split runner, analysis.
 * `scripts/`: the Stage 1 runner and the download script.
-* `notebooks/`: the work in order, with the figures also saved in `figures/`.
+* `notebooks/`: the work, with the figures also saved in `figures/`. Besides the ones in "Reproducing": `preprocessing_check` and
+  `traditional_features` (exploring preprocessing and the features on the Quora tuning pairs), `other_datasets_look` and
+  `other_datasets_exploration` (first, label-free look at MRPC and PAWS, which led to the text rules and to not using the official splits).
 * `notes/`: the plan, the preprocessing rules, the feature list and the literature survey.
 * `run_log.md`: one line per run.
