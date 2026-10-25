@@ -85,5 +85,5 @@ These were not in the plan above. They were added after the scores were opened, 
 * PAWS: each hand-crafted feature and each cosine alone, and word overlap in the three datasets, on the training pairs of split 0
   (`notebooks/paws_alone.ipynb`, `notebooks/word_overlap.ipynb`).
 
-Not done: a threshold chosen inside training, a control with random columns instead of the features, a look at how similar the
-28 features are to each other, and Stage 2 (the whole encoder vector instead of one cosine).
+Not done: a threshold chosen inside training, a control with random columns instead of the features, and Stage 2 (the whole
+encoder vector instead of one cosine).

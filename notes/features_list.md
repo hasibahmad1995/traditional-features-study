@@ -97,3 +97,7 @@ overlap [3], type-token ratio [4]. They had less effect or need tagging; add the
 * Drop exact and near copies (correlation above 0.95) and keep the simpler one.
 * Look at each family: how the values differ between duplicates and non-duplicates, and how much a model gains from it.
 * Keep a final set and write down why each family stays or goes.
+
+What was done (notebook `traditional_features`, tuning pairs): 6 pairs of features have a correlation above 0.95, for example
+jaccard and common_share, and fuzzy_qratio and levenshtein_norm. None is an exact copy, so all 28 were kept and the 0.95 rule
+above was not applied.
