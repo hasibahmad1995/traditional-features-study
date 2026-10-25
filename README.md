@@ -60,12 +60,14 @@ The scores of different datasets cannot be compared with each other, because the
   whether the average difference is different from zero (a gain or a loss both count). The test is the corrected resampled t-test of Nadeau and Bengio. An ordinary
   t-test treats the 10 splits as independent, but their training parts share most of their pairs, so it would be too sure of
   itself. The correction makes the interval wider to allow for that. The split is the repeat, not the model.
-* Many comparisons at once: each of the three questions below has 16 comparisons per dataset (4 encoders x 4 models). If each were tested at the
-  usual 5% level and nothing were going on, the chance that at least one looks clear by luck would be about 56% (this is
-  1 - 0.95^16, if the tests were independent). The Holm correction (Holm 1979) stops that. The p-values are sorted from
-  smallest to largest; the smallest is multiplied by 16, the next by 15, and so on down to 1; a value is never smaller than the
-  one before it and is capped at 1. A comparison counts as clear only if its adjusted p-value is below 0.05. Then the chance of
-  even one false alarm among the 16 is at most 5%.
+* Many comparisons at once: each of the three questions below has 16 comparisons per dataset (4 encoders x 4 models), and
+  each one is checked for luck. When 16 things are checked, luck alone will often make at least one of them look real: if
+  nothing were going on and each were checked at the usual 5% level, the chance of at least one false "clear" would be about
+  56% (1 - 0.95^16, if the checks were independent). The Holm correction (Holm 1979) is a stricter rule for this case. The 16
+  comparisons are lined up from the one least likely to be luck to the one most likely; the first must pass 5% / 16, the next
+  5% / 15, and so on; at the first one that fails, it and all the ones after it count as not clear. With this rule the chance
+  of even one false "clear" among the 16 is at most 5%. In the results it changed the answer in 2 of the 144 comparisons
+  (Quora, cosine added to the features, GloVe-300 with XGBoost and with CatBoost).
 * All comparisons are reported. The rules are in `notes/stage1_plan.md`, written before any test score was opened.
 
 ## Results
